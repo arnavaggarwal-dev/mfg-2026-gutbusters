@@ -1,0 +1,173 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/old_chewy/clip.png" id="1_clip"]
+[ext_resource type="Texture2D" path="res://assets/sprites/old_chewy/eraser.png" id="2_eraser"]
+[ext_resource type="Texture2D" path="res://assets/sprites/old_chewy/fleck.png" id="3_fleck"]
+[ext_resource type="Texture2D" path="res://assets/sprites/old_chewy/fleck_2.png" id="4_fleck_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/old_chewy/fleck_3.png" id="5_fleck_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/old_chewy/pencil.png" id="6_pencil"]
+[ext_resource type="Texture2D" path="res://assets/sprites/old_chewy/spitball.png" id="7_spitball"]
+
+[sub_resource type="AtlasTexture" id="spitball_0"]
+atlas = ExtResource("7_spitball")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="spitball_1"]
+atlas = ExtResource("7_spitball")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="spitball_2"]
+atlas = ExtResource("7_spitball")
+region = Rect2(16, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="pencil_0"]
+atlas = ExtResource("6_pencil")
+region = Rect2(0, 0, 14, 5)
+
+[sub_resource type="AtlasTexture" id="eraser_0"]
+atlas = ExtResource("2_eraser")
+region = Rect2(0, 0, 10, 7)
+
+[sub_resource type="AtlasTexture" id="eraser_1"]
+atlas = ExtResource("2_eraser")
+region = Rect2(10, 0, 10, 7)
+
+[sub_resource type="AtlasTexture" id="eraser_2"]
+atlas = ExtResource("2_eraser")
+region = Rect2(20, 0, 10, 7)
+
+[sub_resource type="AtlasTexture" id="eraser_3"]
+atlas = ExtResource("2_eraser")
+region = Rect2(30, 0, 10, 7)
+
+[sub_resource type="AtlasTexture" id="clip_0"]
+atlas = ExtResource("1_clip")
+region = Rect2(0, 0, 9, 9)
+
+[sub_resource type="AtlasTexture" id="clip_1"]
+atlas = ExtResource("1_clip")
+region = Rect2(9, 0, 9, 9)
+
+[sub_resource type="AtlasTexture" id="clip_2"]
+atlas = ExtResource("1_clip")
+region = Rect2(18, 0, 9, 9)
+
+[sub_resource type="AtlasTexture" id="clip_3"]
+atlas = ExtResource("1_clip")
+region = Rect2(27, 0, 9, 9)
+
+[sub_resource type="AtlasTexture" id="fleck_0"]
+atlas = ExtResource("3_fleck")
+region = Rect2(0, 0, 6, 6)
+
+[sub_resource type="AtlasTexture" id="fleck_1"]
+atlas = ExtResource("3_fleck")
+region = Rect2(6, 0, 6, 6)
+
+[sub_resource type="AtlasTexture" id="fleck_2_0"]
+atlas = ExtResource("4_fleck_2")
+region = Rect2(0, 0, 6, 6)
+
+[sub_resource type="AtlasTexture" id="fleck_2_1"]
+atlas = ExtResource("4_fleck_2")
+region = Rect2(6, 0, 6, 6)
+
+[sub_resource type="AtlasTexture" id="fleck_3_0"]
+atlas = ExtResource("5_fleck_3")
+region = Rect2(0, 0, 6, 6)
+
+[sub_resource type="AtlasTexture" id="fleck_3_1"]
+atlas = ExtResource("5_fleck_3")
+region = Rect2(6, 0, 6, 6)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("spitball_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("spitball_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("spitball_2")
+}],
+"loop": true,
+"name": &"spitball",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("pencil_0")
+}],
+"loop": false,
+"name": &"pencil",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("eraser_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("eraser_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("eraser_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("eraser_3")
+}],
+"loop": true,
+"name": &"eraser",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("clip_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("clip_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("clip_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("clip_3")
+}],
+"loop": true,
+"name": &"clip",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("fleck_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("fleck_1")
+}],
+"loop": true,
+"name": &"fleck",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("fleck_2_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("fleck_2_1")
+}],
+"loop": true,
+"name": &"fleck_2",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("fleck_3_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("fleck_3_1")
+}],
+"loop": true,
+"name": &"fleck_3",
+"speed": 8.0
+}]

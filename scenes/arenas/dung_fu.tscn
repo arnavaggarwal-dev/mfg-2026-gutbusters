@@ -1,0 +1,143 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/arena.gd" id="0_react"]
+[ext_resource type="Texture2D" path="res://assets/sprites/arenas/dung_fu_bg.png" id="1_bg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/arenas/dung_fu_tail.png" id="2_tail"]
+[ext_resource type="Texture2D" path="res://assets/sprites/arenas/dung_fu_dust.png" id="20_dust"]
+
+[sub_resource type="CanvasItemMaterial" id="dust_flipbook"]
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Animation" id="ambient"]
+resource_name = "ambient"
+length = 5.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Tail:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.8, 1.92, 2.1, 2.22, 4.1, 4.22, 4.4, 4.52),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 1, 0, 1, 2, 1, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="ambient_lib"]
+_data = {
+&"ambient": SubResource("ambient")
+}
+
+[sub_resource type="Animation" id="react_jolt"]
+resource_name = "jolt"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Tail:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [2, 0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Tail:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(0, -2), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="react_puff"]
+resource_name = "puff"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Tail:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [3, 3, 3, 3, 3, 3, 3, 3, 0]
+}
+
+[sub_resource type="Animation" id="react_thud"]
+resource_name = "thud"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Tail:offset")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(0, -1), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="react_lib"]
+_data = {
+&"jolt": SubResource("react_jolt"),
+&"puff": SubResource("react_puff"),
+&"thud": SubResource("react_thud")
+}
+
+[node name="DungFuArena" type="Node2D" groups=["arena"]]
+script = ExtResource("0_react")
+
+[node name="Backdrop" type="Sprite2D" parent="."]
+texture = ExtResource("1_bg")
+centered = false
+
+[node name="Tail" type="Sprite2D" parent="."]
+position = Vector2(287, 0)
+texture = ExtResource("2_tail")
+centered = false
+hframes = 4
+
+[node name="Dust" type="CPUParticles2D" parent="."]
+material = SubResource("dust_flipbook")
+position = Vector2(160, 12)
+amount = 3
+lifetime = 3.0
+preprocess = 3.0
+emission_shape = 3
+emission_rect_extents = Vector2(140, 6)
+direction = Vector2(1, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 3.0
+fixed_fps = 12
+texture = ExtResource("20_dust")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="Ambient" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("ambient_lib")
+}
+autoplay = &"ambient"
+
+[node name="React" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("react_lib")
+}

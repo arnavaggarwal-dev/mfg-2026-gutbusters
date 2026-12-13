@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dung_ball.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/dung_fu/roller.tscn" id="2_roller"]
+[ext_resource type="Texture2D" path="res://assets/sprites/dung_fu/crack.png" id="3_crack"]
+[ext_resource type="Texture2D" path="res://assets/sprites/dung_fu/reform.png" id="4_reform"]
+
+[sub_resource type="Animation" id="b_crack"]
+resource_name = "crack"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Crack:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Crack:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+
+[sub_resource type="Animation" id="b_reform"]
+resource_name = "reform"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Reform:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Reform:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+
+[sub_resource type="AnimationLibrary" id="lib"]
+_data = {
+&"crack": SubResource("b_crack"),
+&"reform": SubResource("b_reform")
+}
+
+[node name="Ball" type="Node2D"]
+top_level = true
+script = ExtResource("1_script")
+
+[node name="Whole" parent="." instance=ExtResource("2_roller")]
+position = Vector2(200, 92)
+
+[node name="Half1" parent="." instance=ExtResource("2_roller")]
+visible = false
+half = true
+
+[node name="Half2" parent="." instance=ExtResource("2_roller")]
+visible = false
+half = true
+
+[node name="Half3" parent="." instance=ExtResource("2_roller")]
+visible = false
+half = true
+
+[node name="Crack" type="Sprite2D" parent="."]
+visible = false
+z_index = 6
+texture = ExtResource("3_crack")
+hframes = 5
+
+[node name="Reform" type="Sprite2D" parent="."]
+visible = false
+z_index = 6
+texture = ExtResource("4_reform")
+hframes = 5
+
+[node name="Anim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("lib")
+}
+

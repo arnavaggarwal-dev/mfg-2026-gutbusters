@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/bosses/gary/gas_wave.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/sprites/gary/wave_dust.png" id="2_bits"]
+
+[node name="ShockWave" instance=ExtResource("1_base")]
+bits = ExtResource("2_bits")
+spacing = 30.0
+speed = 82.0
+reach = 100.0
+start_radius = 12.0
+gap_deg = 0.0
+body_color = Color(0.753, 0.796, 0.863, 1)
+crest_color = Color(1, 1, 1, 1)

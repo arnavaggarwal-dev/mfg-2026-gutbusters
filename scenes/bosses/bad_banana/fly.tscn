@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/bullet.tscn" id="1_base"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/bad_banana/projectiles.tres" id="2_frames"]
+[ext_resource type="Script" path="res://scenes/bosses/bad_banana/fly.gd" id="3_script"]
+
+[sub_resource type="CircleShape2D" id="fly_shape"]
+radius = 2.0
+
+[node name="Fly" instance=ExtResource("1_base")]
+script = ExtResource("3_script")
+kind = &"fly"
+damage = 6.0
+fx_theme = &"dust"
+fx_tint = Color(0.722, 0.435, 0.314, 1)
+born_in = &"dust"
+
+[node name="Sprite" parent="."]
+sprite_frames = ExtResource("2_frames")
+animation = &"fly"
+
+[node name="Shape" parent="."]
+shape = SubResource("fly_shape")
+
+[node name="Life" parent="."]
+wait_time = 14.0

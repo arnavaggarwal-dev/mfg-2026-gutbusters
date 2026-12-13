@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/bullet.tscn" id="1_base"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/old_sock/projectiles.tres" id="2_frames"]
+
+[sub_resource type="CircleShape2D" id="droplet_shape"]
+radius = 2.0
+
+[node name="Droplet" instance=ExtResource("1_base")]
+kind = &"droplet"
+damage = 6.0
+face_velocity = true
+fx_tint = Color(0.173, 0.91, 0.961, 1)
+
+[node name="Sprite" parent="."]
+sprite_frames = ExtResource("2_frames")
+animation = &"droplet"
+
+[node name="Shape" parent="."]
+shape = SubResource("droplet_shape")

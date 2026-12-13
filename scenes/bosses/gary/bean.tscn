@@ -1,0 +1,182 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/bullet.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/sprites/gary/bean.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/gary/bean_hot.png" id="3_hot"]
+[ext_resource type="Texture2D" path="res://assets/sprites/gary/bean_tail.png" id="4_tail"]
+
+[sub_resource type="AtlasTexture" id="hot_0"]
+atlas = ExtResource("3_hot")
+region = Rect2(0, 0, 14, 8)
+
+[sub_resource type="AtlasTexture" id="hot_1"]
+atlas = ExtResource("3_hot")
+region = Rect2(14, 0, 14, 8)
+
+[sub_resource type="AtlasTexture" id="hot_2"]
+atlas = ExtResource("3_hot")
+region = Rect2(28, 0, 14, 8)
+
+[sub_resource type="AtlasTexture" id="hot_3"]
+atlas = ExtResource("3_hot")
+region = Rect2(42, 0, 14, 8)
+
+[sub_resource type="AtlasTexture" id="hot_4"]
+atlas = ExtResource("3_hot")
+region = Rect2(56, 0, 14, 8)
+
+[sub_resource type="AtlasTexture" id="hot_5"]
+atlas = ExtResource("3_hot")
+region = Rect2(70, 0, 14, 8)
+
+[sub_resource type="AtlasTexture" id="hot_6"]
+atlas = ExtResource("3_hot")
+region = Rect2(84, 0, 14, 8)
+
+[sub_resource type="AtlasTexture" id="hot_7"]
+atlas = ExtResource("3_hot")
+region = Rect2(98, 0, 14, 8)
+
+[sub_resource type="AtlasTexture" id="hot_8"]
+atlas = ExtResource("3_hot")
+region = Rect2(112, 0, 14, 8)
+
+[sub_resource type="AtlasTexture" id="frames_0"]
+atlas = ExtResource("2_tex")
+region = Rect2(0, 0, 14, 8)
+
+[sub_resource type="AtlasTexture" id="frames_1"]
+atlas = ExtResource("2_tex")
+region = Rect2(14, 0, 14, 8)
+
+[sub_resource type="AtlasTexture" id="frames_2"]
+atlas = ExtResource("2_tex")
+region = Rect2(28, 0, 14, 8)
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("frames_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("frames_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("frames_2")
+}],
+"loop": true,
+"name": &"bean",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("hot_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("hot_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("hot_2")
+}],
+"loop": true,
+"name": &"bean_hot0",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("hot_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("hot_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("hot_5")
+}],
+"loop": true,
+"name": &"bean_hot1",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("hot_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("hot_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("hot_8")
+}],
+"loop": true,
+"name": &"bean_hot2",
+"speed": 12.0
+}]
+
+[sub_resource type="CircleShape2D" id="shape"]
+radius = 3.0
+
+[sub_resource type="CanvasItemMaterial" id="tail_anim"]
+particles_animation = true
+particles_anim_h_frames = 6
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Animation" id="cool"]
+resource_name = "cool"
+length = 0.42
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:animation")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.28, 0.42),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [&"bean_hot0", &"bean_hot1", &"bean_hot2", &"bean"]
+}
+
+[sub_resource type="AnimationLibrary" id="cool_lib"]
+_data = {
+&"cool": SubResource("cool")
+}
+
+[node name="Bean" instance=ExtResource("1_base")]
+z_index = 3
+kind = &"bean"
+face_velocity = true
+damage = 12.0
+trail = true
+born_in = &"none"
+
+[node name="Sprite" parent="."]
+sprite_frames = SubResource("frames")
+animation = &"bean"
+
+[node name="Shape" parent="."]
+shape = SubResource("shape")
+
+[node name="Trail" parent="."]
+texture = ExtResource("4_tail")
+material = SubResource("tail_anim")
+amount = 12
+lifetime = 0.26
+spread = 180.0
+initial_velocity_min = 2.0
+initial_velocity_max = 6.0
+gravity = Vector2(0, -24)
+scale_amount_min = 1.0
+scale_amount_max = 1.0
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+color_ramp = null
+
+[node name="OnScreen" parent="."]
+rect = Rect2(-8, -8, 16, 16)
+
+[node name="Cool" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("cool_lib")
+}
+autoplay = &"cool"

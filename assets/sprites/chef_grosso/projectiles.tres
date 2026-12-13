@@ -1,0 +1,188 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/chef_grosso/meatball.png" id="meatball"]
+[ext_resource type="Texture2D" path="res://assets/sprites/chef_grosso/chunk.png" id="chunk"]
+[ext_resource type="Texture2D" path="res://assets/sprites/chef_grosso/noodle.png" id="noodle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/chef_grosso/pizza.png" id="pizza"]
+[ext_resource type="Texture2D" path="res://assets/sprites/chef_grosso/sauce.png" id="sauce"]
+[ext_resource type="Texture2D" path="res://assets/sprites/chef_grosso/drop.png" id="drop"]
+
+[sub_resource type="AtlasTexture" id="meatball_0"]
+atlas = ExtResource("meatball")
+region = Rect2(0, 0, 12, 13)
+
+[sub_resource type="AtlasTexture" id="meatball_1"]
+atlas = ExtResource("meatball")
+region = Rect2(12, 0, 12, 13)
+
+[sub_resource type="AtlasTexture" id="meatball_2"]
+atlas = ExtResource("meatball")
+region = Rect2(24, 0, 12, 13)
+
+[sub_resource type="AtlasTexture" id="chunk_0"]
+atlas = ExtResource("chunk")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="chunk_1"]
+atlas = ExtResource("chunk")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="chunk_2"]
+atlas = ExtResource("chunk")
+region = Rect2(16, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="chunk_3"]
+atlas = ExtResource("chunk")
+region = Rect2(24, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="noodle_0"]
+atlas = ExtResource("noodle")
+region = Rect2(0, 0, 14, 6)
+
+[sub_resource type="AtlasTexture" id="noodle_1"]
+atlas = ExtResource("noodle")
+region = Rect2(14, 0, 14, 6)
+
+[sub_resource type="AtlasTexture" id="pizza_0"]
+atlas = ExtResource("pizza")
+region = Rect2(0, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="pizza_1"]
+atlas = ExtResource("pizza")
+region = Rect2(12, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="pizza_2"]
+atlas = ExtResource("pizza")
+region = Rect2(24, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="pizza_3"]
+atlas = ExtResource("pizza")
+region = Rect2(36, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="pizza_4"]
+atlas = ExtResource("pizza")
+region = Rect2(48, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="pizza_5"]
+atlas = ExtResource("pizza")
+region = Rect2(60, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="pizza_6"]
+atlas = ExtResource("pizza")
+region = Rect2(72, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="pizza_7"]
+atlas = ExtResource("pizza")
+region = Rect2(84, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="sauce_0"]
+atlas = ExtResource("sauce")
+region = Rect2(0, 0, 16, 10)
+
+[sub_resource type="AtlasTexture" id="sauce_1"]
+atlas = ExtResource("sauce")
+region = Rect2(16, 0, 16, 10)
+
+[sub_resource type="AtlasTexture" id="drop_0"]
+atlas = ExtResource("drop")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="drop_1"]
+atlas = ExtResource("drop")
+region = Rect2(8, 0, 8, 8)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("meatball_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("meatball_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("meatball_2")
+}],
+"loop": true,
+"name": &"meatball",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("chunk_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("chunk_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("chunk_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("chunk_3")
+}],
+"loop": true,
+"name": &"chunk",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("noodle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("noodle_1")
+}],
+"loop": true,
+"name": &"noodle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("pizza_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("pizza_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("pizza_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("pizza_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("pizza_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("pizza_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("pizza_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("pizza_7")
+}],
+"loop": true,
+"name": &"pizza",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("sauce_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("sauce_1")
+}],
+"loop": false,
+"name": &"sauce",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("drop_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("drop_1")
+}],
+"loop": true,
+"name": &"drop",
+"speed": 10.0
+}]

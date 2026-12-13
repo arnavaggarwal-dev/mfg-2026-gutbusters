@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fx/burst.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fx/debris.png" id="2_tex"]
+
+[sub_resource type="CanvasItemMaterial" id="frames"]
+particles_animation = true
+particles_anim_h_frames = 4
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="fade"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.6, 0.7, 0.8)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="colors"]
+resource_local_to_scene = true
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.5)
+colors = PackedColorArray(0.996, 0.906, 0.38, 1, 1, 1, 1, 1)
+
+[node name="Debris" type="CPUParticles2D"]
+z_index = 7
+material = SubResource("frames")
+emitting = false
+amount = 8
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("2_tex")
+direction = Vector2(1, 0)
+spread = 38.0
+gravity = Vector2(0, 300)
+initial_velocity_min = 60.0
+initial_velocity_max = 150.0
+damping_min = 60.0
+damping_max = 110.0
+color_ramp = SubResource("fade")
+color_initial_ramp = SubResource("colors")
+anim_offset_max = 1.0
+script = ExtResource("1_script")
+
+[connection signal="finished" from="." to="." method="queue_free"]

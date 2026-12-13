@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/bullet.tscn" id="1_base"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/game_overlord/projectiles.tres" id="2_frames"]
+
+[sub_resource type="CircleShape2D" id="bolt_shape"]
+radius = 2.0
+
+[node name="Bolt" instance=ExtResource("1_base")]
+z_index = 7
+kind = &"bolt"
+damage = 8.0
+face_velocity = true
+fx_theme = &"dust"
+fx_tint = Color(0.173, 0.91, 0.961, 1)
+
+[node name="Sprite" parent="."]
+sprite_frames = ExtResource("2_frames")
+animation = &"bolt"
+
+[node name="Shape" parent="."]
+shape = SubResource("bolt_shape")

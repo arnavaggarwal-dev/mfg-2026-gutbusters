@@ -1,0 +1,456 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/juice.gd" id="1_juice"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Pop_1.ogg" id="s_Pop_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Pop_2.ogg" id="s_Pop_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Pop_3.ogg" id="s_Pop_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Pop_4.ogg" id="s_Pop_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Splat_1.ogg" id="s_Splat_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Splat_2.ogg" id="s_Splat_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Splat_3.ogg" id="s_Splat_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Splat_4.ogg" id="s_Splat_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Splat_5.ogg" id="s_Splat_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Splash_1.ogg" id="s_Splash_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Splash_2.ogg" id="s_Splash_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Splash_3.ogg" id="s_Splash_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Splash_4.ogg" id="s_Splash_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Splash_5.ogg" id="s_Splash_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Chomp_1.ogg" id="s_Chomp_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Chomp_2.ogg" id="s_Chomp_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Chomp_3.ogg" id="s_Chomp_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Chomp_4.ogg" id="s_Chomp_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Thud_1.ogg" id="s_Thud_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Thud_2.ogg" id="s_Thud_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Thud_3.ogg" id="s_Thud_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Thud_4.ogg" id="s_Thud_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Thud_5.ogg" id="s_Thud_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Bonk_1.ogg" id="s_Bonk_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Bonk_2.ogg" id="s_Bonk_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Bonk_3.ogg" id="s_Bonk_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Bonk_4.ogg" id="s_Bonk_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Bonk_5.ogg" id="s_Bonk_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Boom_1.ogg" id="s_Boom_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Boom_2.ogg" id="s_Boom_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Boom_3.ogg" id="s_Boom_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Boom_4.ogg" id="s_Boom_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Boom_5.ogg" id="s_Boom_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Crack_1.ogg" id="s_Crack_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Crack_2.ogg" id="s_Crack_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Crack_3.ogg" id="s_Crack_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Crack_4.ogg" id="s_Crack_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Crack_5.ogg" id="s_Crack_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Clank_1.ogg" id="s_Clank_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Clank_2.ogg" id="s_Clank_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Clank_3.ogg" id="s_Clank_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Clank_4.ogg" id="s_Clank_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Clank_5.ogg" id="s_Clank_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Click_1.ogg" id="s_Click_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Click_2.ogg" id="s_Click_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Click_3.ogg" id="s_Click_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Click_4.ogg" id="s_Click_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Click_5.ogg" id="s_Click_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Whirr_1.ogg" id="s_Whirr_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Whirr_2.ogg" id="s_Whirr_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Whirr_3.ogg" id="s_Whirr_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Whoosh_1.ogg" id="s_Whoosh_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Whoosh_2.ogg" id="s_Whoosh_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Whoosh_3.ogg" id="s_Whoosh_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Boing_1.ogg" id="s_Boing_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Boing_2.ogg" id="s_Boing_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Boing_3.ogg" id="s_Boing_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Boing_4.ogg" id="s_Boing_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Boing_5.ogg" id="s_Boing_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Zap_1.ogg" id="s_Zap_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Zap_2.ogg" id="s_Zap_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Zap_3.ogg" id="s_Zap_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Zap_4.ogg" id="s_Zap_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Zap_5.ogg" id="s_Zap_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Ding_1.ogg" id="s_Ding_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Ding_2.ogg" id="s_Ding_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Ding_3.ogg" id="s_Ding_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Ding_4.ogg" id="s_Ding_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Fanfare_1.ogg" id="s_Fanfare_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Fanfare_2.ogg" id="s_Fanfare_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Fanfare_3.ogg" id="s_Fanfare_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Buzz_1.ogg" id="s_Buzz_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Buzz_2.ogg" id="s_Buzz_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Buzz_3.ogg" id="s_Buzz_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Buzz_4.ogg" id="s_Buzz_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Step_1.ogg" id="s_Step_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Step_2.ogg" id="s_Step_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Step_3.ogg" id="s_Step_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Step_4.ogg" id="s_Step_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Step_5.ogg" id="s_Step_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Gas_1.ogg" id="s_Gas_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Gas_2.ogg" id="s_Gas_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Gas_3.ogg" id="s_Gas_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Sizzle_1.ogg" id="s_Sizzle_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Sizzle_2.ogg" id="s_Sizzle_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Rise_1.ogg" id="s_Rise_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Rise_2.ogg" id="s_Rise_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Rise_3.ogg" id="s_Rise_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Rise_4.ogg" id="s_Rise_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Shout_1.ogg" id="s_Shout_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Shout_2.ogg" id="s_Shout_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Shout_3.ogg" id="s_Shout_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Shout_4.ogg" id="s_Shout_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Shout_5.ogg" id="s_Shout_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Counter_1.ogg" id="s_Counter_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Counter_2.ogg" id="s_Counter_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Counter_3.ogg" id="s_Counter_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Counter_4.ogg" id="s_Counter_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Counter_5.ogg" id="s_Counter_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Hurt_1.ogg" id="s_Hurt_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Hurt_2.ogg" id="s_Hurt_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Hurt_3.ogg" id="s_Hurt_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Lose_1.ogg" id="s_Lose_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Lose_2.ogg" id="s_Lose_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Toot_1.ogg" id="s_Toot_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Toot_2.ogg" id="s_Toot_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Toot_3.ogg" id="s_Toot_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Toot_4.ogg" id="s_Toot_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/Charge_1.ogg" id="s_Charge_1"]
+
+[sub_resource type="AudioStreamRandomizer" id="r_Pop"]
+random_pitch = 1.12
+streams_count = 4
+stream_0/stream = ExtResource("s_Pop_1")
+stream_1/stream = ExtResource("s_Pop_2")
+stream_2/stream = ExtResource("s_Pop_3")
+stream_3/stream = ExtResource("s_Pop_4")
+
+[sub_resource type="AudioStreamRandomizer" id="r_Splat"]
+random_pitch = 1.12
+streams_count = 5
+stream_0/stream = ExtResource("s_Splat_1")
+stream_1/stream = ExtResource("s_Splat_2")
+stream_2/stream = ExtResource("s_Splat_3")
+stream_3/stream = ExtResource("s_Splat_4")
+stream_4/stream = ExtResource("s_Splat_5")
+
+[sub_resource type="AudioStreamRandomizer" id="r_Splash"]
+random_pitch = 1.12
+streams_count = 5
+stream_0/stream = ExtResource("s_Splash_1")
+stream_1/stream = ExtResource("s_Splash_2")
+stream_2/stream = ExtResource("s_Splash_3")
+stream_3/stream = ExtResource("s_Splash_4")
+stream_4/stream = ExtResource("s_Splash_5")
+
+[sub_resource type="AudioStreamRandomizer" id="r_Chomp"]
+random_pitch = 1.12
+streams_count = 4
+stream_0/stream = ExtResource("s_Chomp_1")
+stream_1/stream = ExtResource("s_Chomp_2")
+stream_2/stream = ExtResource("s_Chomp_3")
+stream_3/stream = ExtResource("s_Chomp_4")
+
+[sub_resource type="AudioStreamRandomizer" id="r_Thud"]
+random_pitch = 1.12
+streams_count = 5
+stream_0/stream = ExtResource("s_Thud_1")
+stream_1/stream = ExtResource("s_Thud_2")
+stream_2/stream = ExtResource("s_Thud_3")
+stream_3/stream = ExtResource("s_Thud_4")
+stream_4/stream = ExtResource("s_Thud_5")
+
+[sub_resource type="AudioStreamRandomizer" id="r_Bonk"]
+random_pitch = 1.12
+streams_count = 5
+stream_0/stream = ExtResource("s_Bonk_1")
+stream_1/stream = ExtResource("s_Bonk_2")
+stream_2/stream = ExtResource("s_Bonk_3")
+stream_3/stream = ExtResource("s_Bonk_4")
+stream_4/stream = ExtResource("s_Bonk_5")
+
+[sub_resource type="AudioStreamRandomizer" id="r_Boom"]
+random_pitch = 1.12
+streams_count = 5
+stream_0/stream = ExtResource("s_Boom_1")
+stream_1/stream = ExtResource("s_Boom_2")
+stream_2/stream = ExtResource("s_Boom_3")
+stream_3/stream = ExtResource("s_Boom_4")
+stream_4/stream = ExtResource("s_Boom_5")
+
+[sub_resource type="AudioStreamRandomizer" id="r_Crack"]
+random_pitch = 1.12
+streams_count = 5
+stream_0/stream = ExtResource("s_Crack_1")
+stream_1/stream = ExtResource("s_Crack_2")
+stream_2/stream = ExtResource("s_Crack_3")
+stream_3/stream = ExtResource("s_Crack_4")
+stream_4/stream = ExtResource("s_Crack_5")
+
+[sub_resource type="AudioStreamRandomizer" id="r_Clank"]
+random_pitch = 1.12
+streams_count = 5
+stream_0/stream = ExtResource("s_Clank_1")
+stream_1/stream = ExtResource("s_Clank_2")
+stream_2/stream = ExtResource("s_Clank_3")
+stream_3/stream = ExtResource("s_Clank_4")
+stream_4/stream = ExtResource("s_Clank_5")
+
+[sub_resource type="AudioStreamRandomizer" id="r_Click"]
+random_pitch = 1.0
+streams_count = 5
+stream_0/stream = ExtResource("s_Click_1")
+stream_1/stream = ExtResource("s_Click_2")
+stream_2/stream = ExtResource("s_Click_3")
+stream_3/stream = ExtResource("s_Click_4")
+stream_4/stream = ExtResource("s_Click_5")
+
+[sub_resource type="AudioStreamRandomizer" id="r_Whirr"]
+random_pitch = 1.12
+streams_count = 3
+stream_0/stream = ExtResource("s_Whirr_1")
+stream_1/stream = ExtResource("s_Whirr_2")
+stream_2/stream = ExtResource("s_Whirr_3")
+
+[sub_resource type="AudioStreamRandomizer" id="r_Whoosh"]
+random_pitch = 1.12
+streams_count = 3
+stream_0/stream = ExtResource("s_Whoosh_1")
+stream_1/stream = ExtResource("s_Whoosh_2")
+stream_2/stream = ExtResource("s_Whoosh_3")
+
+[sub_resource type="AudioStreamRandomizer" id="r_Boing"]
+random_pitch = 1.12
+streams_count = 5
+stream_0/stream = ExtResource("s_Boing_1")
+stream_1/stream = ExtResource("s_Boing_2")
+stream_2/stream = ExtResource("s_Boing_3")
+stream_3/stream = ExtResource("s_Boing_4")
+stream_4/stream = ExtResource("s_Boing_5")
+
+[sub_resource type="AudioStreamRandomizer" id="r_Zap"]
+random_pitch = 1.12
+streams_count = 5
+stream_0/stream = ExtResource("s_Zap_1")
+stream_1/stream = ExtResource("s_Zap_2")
+stream_2/stream = ExtResource("s_Zap_3")
+stream_3/stream = ExtResource("s_Zap_4")
+stream_4/stream = ExtResource("s_Zap_5")
+
+[sub_resource type="AudioStreamRandomizer" id="r_Ding"]
+random_pitch = 1.12
+streams_count = 4
+stream_0/stream = ExtResource("s_Ding_1")
+stream_1/stream = ExtResource("s_Ding_2")
+stream_2/stream = ExtResource("s_Ding_3")
+stream_3/stream = ExtResource("s_Ding_4")
+
+[sub_resource type="AudioStreamRandomizer" id="r_Fanfare"]
+random_pitch = 1.03
+streams_count = 3
+stream_0/stream = ExtResource("s_Fanfare_1")
+stream_1/stream = ExtResource("s_Fanfare_2")
+stream_2/stream = ExtResource("s_Fanfare_3")
+
+[sub_resource type="AudioStreamRandomizer" id="r_Buzz"]
+random_pitch = 1.12
+streams_count = 4
+stream_0/stream = ExtResource("s_Buzz_1")
+stream_1/stream = ExtResource("s_Buzz_2")
+stream_2/stream = ExtResource("s_Buzz_3")
+stream_3/stream = ExtResource("s_Buzz_4")
+
+[sub_resource type="AudioStreamRandomizer" id="r_Step"]
+random_pitch = 1.12
+streams_count = 5
+stream_0/stream = ExtResource("s_Step_1")
+stream_1/stream = ExtResource("s_Step_2")
+stream_2/stream = ExtResource("s_Step_3")
+stream_3/stream = ExtResource("s_Step_4")
+stream_4/stream = ExtResource("s_Step_5")
+
+[sub_resource type="AudioStreamRandomizer" id="r_Gas"]
+random_pitch = 1.12
+streams_count = 3
+stream_0/stream = ExtResource("s_Gas_1")
+stream_1/stream = ExtResource("s_Gas_2")
+stream_2/stream = ExtResource("s_Gas_3")
+
+[sub_resource type="AudioStreamRandomizer" id="r_Sizzle"]
+random_pitch = 1.12
+streams_count = 2
+stream_0/stream = ExtResource("s_Sizzle_1")
+stream_1/stream = ExtResource("s_Sizzle_2")
+
+[sub_resource type="AudioStreamRandomizer" id="r_Rise"]
+random_pitch = 1.12
+streams_count = 4
+stream_0/stream = ExtResource("s_Rise_1")
+stream_1/stream = ExtResource("s_Rise_2")
+stream_2/stream = ExtResource("s_Rise_3")
+stream_3/stream = ExtResource("s_Rise_4")
+
+[sub_resource type="AudioStreamRandomizer" id="r_Shout"]
+random_pitch = 1.12
+streams_count = 5
+stream_0/stream = ExtResource("s_Shout_1")
+stream_1/stream = ExtResource("s_Shout_2")
+stream_2/stream = ExtResource("s_Shout_3")
+stream_3/stream = ExtResource("s_Shout_4")
+stream_4/stream = ExtResource("s_Shout_5")
+
+[sub_resource type="AudioStreamRandomizer" id="r_Counter"]
+random_pitch = 1.12
+streams_count = 5
+stream_0/stream = ExtResource("s_Counter_1")
+stream_1/stream = ExtResource("s_Counter_2")
+stream_2/stream = ExtResource("s_Counter_3")
+stream_3/stream = ExtResource("s_Counter_4")
+stream_4/stream = ExtResource("s_Counter_5")
+
+[sub_resource type="AudioStreamRandomizer" id="r_Hurt"]
+random_pitch = 1.12
+streams_count = 3
+stream_0/stream = ExtResource("s_Hurt_1")
+stream_1/stream = ExtResource("s_Hurt_2")
+stream_2/stream = ExtResource("s_Hurt_3")
+
+[sub_resource type="AudioStreamRandomizer" id="r_Lose"]
+random_pitch = 1.03
+streams_count = 2
+stream_0/stream = ExtResource("s_Lose_1")
+stream_1/stream = ExtResource("s_Lose_2")
+
+[sub_resource type="AudioStreamRandomizer" id="r_Toot"]
+random_pitch = 1.1
+streams_count = 4
+stream_0/stream = ExtResource("s_Toot_1")
+stream_1/stream = ExtResource("s_Toot_2")
+stream_2/stream = ExtResource("s_Toot_3")
+stream_3/stream = ExtResource("s_Toot_4")
+
+[node name="Juice" type="Node"]
+process_mode = 3
+script = ExtResource("1_juice")
+
+[node name="HitstopTimer" type="Timer" parent="."]
+one_shot = true
+ignore_time_scale = true
+
+[node name="SlowmoTimer" type="Timer" parent="."]
+one_shot = true
+ignore_time_scale = true
+
+[node name="Bank" type="Node" parent="."]
+
+[node name="Pop" type="AudioStreamPlayer" parent="Bank"]
+stream = SubResource("r_Pop")
+max_polyphony = 4
+
+[node name="Splat" type="AudioStreamPlayer" parent="Bank"]
+stream = SubResource("r_Splat")
+max_polyphony = 4
+
+[node name="Splash" type="AudioStreamPlayer" parent="Bank"]
+stream = SubResource("r_Splash")
+volume_db = -2.0
+max_polyphony = 4
+
+[node name="Chomp" type="AudioStreamPlayer" parent="Bank"]
+stream = SubResource("r_Chomp")
+max_polyphony = 4
+
+[node name="Thud" type="AudioStreamPlayer" parent="Bank"]
+stream = SubResource("r_Thud")
+max_polyphony = 4
+
+[node name="Bonk" type="AudioStreamPlayer" parent="Bank"]
+stream = SubResource("r_Bonk")
+max_polyphony = 4
+
+[node name="Boom" type="AudioStreamPlayer" parent="Bank"]
+stream = SubResource("r_Boom")
+volume_db = -1.0
+max_polyphony = 4
+
+[node name="Crack" type="AudioStreamPlayer" parent="Bank"]
+stream = SubResource("r_Crack")
+max_polyphony = 4
+
+[node name="Clank" type="AudioStreamPlayer" parent="Bank"]
+stream = SubResource("r_Clank")
+max_polyphony = 4
+
+[node name="Click" type="AudioStreamPlayer" parent="Bank"]
+stream = SubResource("r_Click")
+volume_db = -6.0
+max_polyphony = 4
+
+[node name="Whirr" type="AudioStreamPlayer" parent="Bank"]
+stream = SubResource("r_Whirr")
+volume_db = -5.0
+max_polyphony = 4
+
+[node name="Whoosh" type="AudioStreamPlayer" parent="Bank"]
+stream = SubResource("r_Whoosh")
+max_polyphony = 4
+
+[node name="Boing" type="AudioStreamPlayer" parent="Bank"]
+stream = SubResource("r_Boing")
+max_polyphony = 4
+
+[node name="Zap" type="AudioStreamPlayer" parent="Bank"]
+stream = SubResource("r_Zap")
+max_polyphony = 4
+
+[node name="Ding" type="AudioStreamPlayer" parent="Bank"]
+stream = SubResource("r_Ding")
+max_polyphony = 4
+
+[node name="Fanfare" type="AudioStreamPlayer" parent="Bank"]
+stream = SubResource("r_Fanfare")
+max_polyphony = 4
+
+[node name="Buzz" type="AudioStreamPlayer" parent="Bank"]
+stream = SubResource("r_Buzz")
+volume_db = -4.0
+max_polyphony = 4
+
+[node name="Step" type="AudioStreamPlayer" parent="Bank"]
+stream = SubResource("r_Step")
+volume_db = -8.0
+max_polyphony = 4
+
+[node name="Gas" type="AudioStreamPlayer" parent="Bank"]
+stream = SubResource("r_Gas")
+max_polyphony = 4
+
+[node name="Sizzle" type="AudioStreamPlayer" parent="Bank"]
+stream = SubResource("r_Sizzle")
+max_polyphony = 4
+
+[node name="Rise" type="AudioStreamPlayer" parent="Bank"]
+stream = SubResource("r_Rise")
+max_polyphony = 4
+
+[node name="Shout" type="AudioStreamPlayer" parent="Bank"]
+stream = SubResource("r_Shout")
+max_polyphony = 4
+
+[node name="Counter" type="AudioStreamPlayer" parent="Bank"]
+stream = SubResource("r_Counter")
+max_polyphony = 4
+
+[node name="Hurt" type="AudioStreamPlayer" parent="Bank"]
+stream = SubResource("r_Hurt")
+max_polyphony = 4
+
+[node name="Lose" type="AudioStreamPlayer" parent="Bank"]
+stream = SubResource("r_Lose")
+max_polyphony = 4
+
+[node name="Toot" type="AudioStreamPlayer" parent="Bank"]
+stream = SubResource("r_Toot")
+max_polyphony = 4
+
+[node name="Charge" type="AudioStreamPlayer" parent="Bank"]
+stream = ExtResource("s_Charge_1")
+volume_db = -4.0
+max_polyphony = 4
+
+[connection signal="timeout" from="HitstopTimer" to="." method="_on_hitstop_timer_timeout"]
+[connection signal="timeout" from="SlowmoTimer" to="." method="_on_slowmo_timer_timeout"]

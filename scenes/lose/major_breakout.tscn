@@ -1,0 +1,410 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/lose_cut.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/shadow.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/major_breakout.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player/player.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lose/major_gus.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lose/major_pus.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lose/major_puddle.png" id="t6"]
+
+[sub_resource type="Animation" id="lose"]
+resource_name = "lose"
+length = 5.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TopBar:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0417, 0.0833, 0.125, 0.1667, 0.2083, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(-60, -106), Vector2(-60, -82), Vector2(-60, -71), Vector2(-60, -64), Vector2(-60, -57), Vector2(-60, -51), Vector2(-60, -46)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BottomBar:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.0417, 0.0833, 0.125, 0.1667, 0.2083, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(-60, 226), Vector2(-60, 202), Vector2(-60, 191), Vector2(-60, 184), Vector2(-60, 177), Vector2(-60, 171), Vector2(-60, 166)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Stage/Boss:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 2.5833, 2.9583, 3.0833, 4.1667, 4.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 4, 0, 5, 0, 5, 0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Stage/Boss:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5833, 0.6667, 0.7083, 0.75, 0.7917, 0.8333, 0.9167, 0.9583, 1, 1.0417, 1.0833, 1.1667, 1.2083, 1.25, 1.2917, 1.3333, 1.4167, 1.4583, 1.5, 1.5417, 1.5833, 1.6667, 1.7083, 1.75, 1.7917, 1.8333, 1.9167, 1.9583, 2, 2.0417, 2.0833, 2.1667, 2.2083, 2.25, 2.2917, 2.3333, 2.4583),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(160, 118), Vector2(159, 118), Vector2(161, 118), Vector2(159, 118), Vector2(161, 118), Vector2(159, 118), Vector2(161, 118), Vector2(159, 118), Vector2(161, 118), Vector2(159, 118), Vector2(161, 118), Vector2(159, 118), Vector2(161, 118), Vector2(159, 118), Vector2(161, 118), Vector2(159, 118), Vector2(161, 118), Vector2(159, 118), Vector2(161, 118), Vector2(158, 118), Vector2(162, 118), Vector2(158, 118), Vector2(162, 118), Vector2(158, 118), Vector2(162, 118), Vector2(158, 118), Vector2(162, 118), Vector2(158, 118), Vector2(162, 118), Vector2(158, 118), Vector2(162, 118), Vector2(158, 118), Vector2(162, 118), Vector2(158, 118), Vector2(162, 118), Vector2(158, 118), Vector2(162, 118), Vector2(160, 118)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Stage/Boss:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 3.2917, 3.4167, 3.5833, 3.7083, 3.9167, 4, 4.1667, 4.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(1, 1), Vector2(1.166, 1.045), Vector2(1.1, 1.1), Vector2(1.272, 1.14), Vector2(1.2, 1.2), Vector2(1.378, 1.235), Vector2(1.3, 1.3), Vector2(1.42, 1.36), Vector2(1.36, 1.36)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Stage/BossShadow:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 3.2917, 3.5833, 3.9167),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(1, 1), Vector2(1.1, 1.1), Vector2(1.2, 1.2), Vector2(1.3, 1.3)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Stage/Drops:emitting")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Stage/Gus:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.3333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Stage/Puddle:frame")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 3.2917, 3.5833),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Stage/Puddle:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 2.9167, 4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Stage/Pus:frame")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 2.5833, 2.6667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Stage/Pus:visible")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 2.5, 2.9167),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Stage/Straw:visible")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 3.0833, 4.0417),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Stage/StrawEdge:visible")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 3.0833, 4.0417),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Stage/Zit:frame")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 0.9167, 1.4583, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Stage/Zit:position")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 1.5, 1.5417, 1.5833, 1.6667, 1.7083, 1.75, 1.7917, 1.8333, 1.9167, 1.9583, 2, 2.0417, 2.0833, 2.1667, 2.2083, 2.25, 2.2917, 2.3333, 2.4167, 2.4583),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(160, 152), Vector2(160, 152), Vector2(161, 152), Vector2(160, 152), Vector2(161, 152), Vector2(160, 152), Vector2(161, 152), Vector2(160, 152), Vector2(161, 152), Vector2(160, 152), Vector2(161, 152), Vector2(160, 152), Vector2(161, 152), Vector2(160, 152), Vector2(161, 152), Vector2(160, 152), Vector2(161, 152), Vector2(160, 152), Vector2(161, 152), Vector2(160, 152), Vector2(161, 152)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Stage/Zit:visible")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 0.3333, 2.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/17/type = "method"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath(".")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0.5417, 1.4583, 2.5, 2.501, 2.502, 2.503, 3.2083, 3.25, 3.2917, 3.2927, 3.5833, 3.5843, 3.9167, 3.9177, 4.1667, 4.1677, 4.1687, 4.5, 5.1667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"values": [{
+"args": ["SQUEEZE!", Vector2(160, 38), Color(0.965, 0.459, 0.478, 1), 1.0],
+"method": &"word"
+}, {
+"args": ["Rise"],
+"method": &"sfx"
+}, {
+"args": [0.6],
+"method": &"flash"
+}, {
+"args": [0.85],
+"method": &"shake"
+}, {
+"args": ["Pop"],
+"method": &"sfx"
+}, {
+"args": ["POP!", Vector2(216, 128), Color(0.996, 0.906, 0.38, 1), 1.0],
+"method": &"word"
+}, {
+"args": ["Chomp"],
+"method": &"sfx"
+}, {
+"args": ["SLUUURP!", Vector2(218, 64), Color(0.996, 0.906, 0.38, 1), 1.0],
+"method": &"word"
+}, {
+"args": [0.12],
+"method": &"shake"
+}, {
+"args": ["Chomp"],
+"method": &"sfx"
+}, {
+"args": [0.12],
+"method": &"shake"
+}, {
+"args": ["Chomp"],
+"method": &"sfx"
+}, {
+"args": [0.12],
+"method": &"shake"
+}, {
+"args": ["Chomp"],
+"method": &"sfx"
+}, {
+"args": [0.5],
+"method": &"shake"
+}, {
+"args": ["Gas"],
+"method": &"sfx"
+}, {
+"args": ["BURP!", Vector2(220, 52), Color(0.388, 0.78, 0.302, 1), 0.6],
+"method": &"word"
+}, {
+"args": ["DISMISSED!", Vector2(160, 30), Color(0.965, 0.459, 0.478, 1), 1.0],
+"method": &"word"
+}, {
+"args": [],
+"method": &"done"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="lib"]
+_data = {
+&"lose": SubResource("lose")
+}
+
+[node name="Lose" type="Node2D"]
+z_index = 60
+script = ExtResource("1_script")
+gus_at = Vector2(160, 152)
+extent = Rect2(158, 118, 4, 34)
+gait_frames = PackedInt32Array(0, 1)
+hop_height = 3.0
+hop_time = 0.18
+hop_step = 18.0
+
+[node name="TopBar" type="ColorRect" parent="."]
+offset_right = 440.0
+offset_bottom = 60.0
+position = Vector2(-60, -106)
+mouse_filter = 2
+color = Color(0.094, 0.078, 0.145, 1)
+
+[node name="BottomBar" type="ColorRect" parent="."]
+offset_right = 440.0
+offset_bottom = 60.0
+position = Vector2(-60, 226)
+mouse_filter = 2
+color = Color(0.094, 0.078, 0.145, 1)
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="BossShadow" type="Sprite2D" parent="Stage"]
+position = Vector2(160, 124)
+texture = ExtResource("t1")
+centered = false
+offset = Vector2(-24, -12)
+scale = Vector2(1, 1)
+
+[node name="Boss" type="Sprite2D" parent="Stage"]
+texture = ExtResource("t2")
+centered = false
+offset = Vector2(-40, -72)
+hframes = 8
+frame = 0
+position = Vector2(160, 118)
+scale = Vector2(1, 1)
+
+[node name="Gus" type="Sprite2D" parent="Stage"]
+position = Vector2(160, 152)
+texture = ExtResource("t3")
+centered = false
+offset = Vector2(-12, -22)
+hframes = 33
+frame = 25
+visible = true
+
+[node name="Zit" type="Sprite2D" parent="Stage"]
+texture = ExtResource("t4")
+centered = false
+offset = Vector2(-20, -40)
+hframes = 4
+visible = false
+frame = 0
+position = Vector2(160, 152)
+
+[node name="Pus" type="Sprite2D" parent="Stage"]
+position = Vector2(160, 158)
+texture = ExtResource("t5")
+centered = false
+offset = Vector2(-30, -40)
+hframes = 3
+visible = false
+frame = 0
+
+[node name="Puddle" type="Sprite2D" parent="Stage"]
+position = Vector2(160, 156)
+texture = ExtResource("t6")
+centered = false
+offset = Vector2(-23, -10)
+hframes = 3
+visible = false
+frame = 0
+
+[node name="StrawEdge" type="Line2D" parent="Stage"]
+z_index = 1
+points = PackedVector2Array(161, 91, 191, 93, 190, 142, 168, 153)
+width = 4.0
+default_color = Color(0.094, 0.078, 0.145, 1)
+texture_filter = 1
+begin_cap_mode = 0
+end_cap_mode = 0
+visible = false
+
+[node name="Straw" type="Line2D" parent="Stage"]
+z_index = 1
+points = PackedVector2Array(161, 91, 191, 93, 190, 142, 168, 153)
+width = 2.0
+default_color = Color(1, 1, 1, 1)
+texture_filter = 1
+begin_cap_mode = 0
+end_cap_mode = 0
+visible = false
+
+[node name="Drops" type="CPUParticles2D" parent="Stage"]
+position = Vector2(160, 138)
+amount = 30
+lifetime = 0.7
+one_shot = true
+explosiveness = 0.9
+fixed_fps = 24
+direction = Vector2(0, -1)
+spread = 80.0
+gravity = Vector2(0, 300)
+initial_velocity_min = 85.0
+initial_velocity_max = 170.0
+scale_amount_min = 1.0
+scale_amount_max = 2.5
+color = Color(0.918, 0.831, 0.667, 1)
+emitting = false
+
+[node name="Anim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("lib")
+}

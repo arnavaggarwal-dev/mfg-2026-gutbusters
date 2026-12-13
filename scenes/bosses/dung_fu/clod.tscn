@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/bullet.tscn" id="1_base"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/dung_fu/projectiles.tres" id="2_frames"]
+
+[sub_resource type="CircleShape2D" id="clod_shape"]
+radius = 4.0
+
+[node name="Clod" instance=ExtResource("1_base")]
+z_index = 8
+kind = &"clod"
+damage = 14.0
+fx_theme = &"dust"
+fx_tint = Color(0.722, 0.435, 0.314, 1)
+
+[node name="Sprite" parent="."]
+sprite_frames = ExtResource("2_frames")
+animation = &"clod"
+
+[node name="Shape" parent="."]
+shape = SubResource("clod_shape")

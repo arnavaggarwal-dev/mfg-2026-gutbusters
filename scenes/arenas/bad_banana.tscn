@@ -1,0 +1,224 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/arena.gd" id="0_react"]
+[ext_resource type="Texture2D" path="res://assets/sprites/arenas/bad_banana_bg.png" id="1_bg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/arenas/bad_banana_note.png" id="2_note"]
+[ext_resource type="Texture2D" path="res://assets/sprites/arenas/bad_banana_dent.png" id="3_dent"]
+[ext_resource type="Texture2D" path="res://assets/sprites/arenas/bad_banana_drip.png" id="4_drip"]
+[ext_resource type="Texture2D" path="res://assets/sprites/arenas/bad_banana_core.png" id="5_core"]
+[ext_resource type="Texture2D" path="res://assets/sprites/arenas/bad_banana_motes.png" id="20_motes"]
+
+[sub_resource type="CanvasItemMaterial" id="motes_flipbook"]
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Animation" id="ambient"]
+resource_name = "ambient"
+length = 12.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Note:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5.4, 6, 11.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 0, 1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Drip:frame")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3.3, 3.55, 3.8, 4, 7.3, 7.55, 7.8, 8, 11.3, 11.55, 11.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 0, 0, 1, 2, 0, 0, 1, 2, 0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Core:frame")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.5, 3, 4.5, 6, 7.5, 9, 10.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 0, 1, 0, 1, 0, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="ambient_lib"]
+_data = {
+&"ambient": SubResource("ambient")
+}
+
+[sub_resource type="Animation" id="react_jolt"]
+resource_name = "jolt"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Note:offset")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.034),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(0, 1), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Dent:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.034),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(0, 1), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Drip:frame")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [1, 2, 0]
+}
+
+[sub_resource type="Animation" id="react_rattle"]
+resource_name = "rattle"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Note:offset")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.034),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(0, 1), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Dent:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.034),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(0, 1), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="react_thud"]
+resource_name = "thud"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Note:offset")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.034),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(0, 1), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Dent:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.034),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(0, 1), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="react_lib"]
+_data = {
+&"jolt": SubResource("react_jolt"),
+&"rattle": SubResource("react_rattle"),
+&"thud": SubResource("react_thud")
+}
+
+[node name="BadBananaArena" type="Node2D" groups=["arena"]]
+script = ExtResource("0_react")
+
+[node name="Backdrop" type="Sprite2D" parent="."]
+texture = ExtResource("1_bg")
+centered = false
+
+[node name="Note" type="Sprite2D" parent="."]
+position = Vector2(1, 104)
+texture = ExtResource("2_note")
+centered = false
+hframes = 2
+
+[node name="Dent" type="Sprite2D" parent="."]
+position = Vector2(44, 174)
+texture = ExtResource("3_dent")
+centered = false
+hframes = 1
+
+[node name="Drip" type="Sprite2D" parent="."]
+position = Vector2(317, 7)
+texture = ExtResource("4_drip")
+centered = false
+hframes = 3
+
+[node name="Core" type="Sprite2D" parent="."]
+position = Vector2(40, 172)
+texture = ExtResource("5_core")
+centered = false
+hframes = 2
+
+[node name="Motes" type="CPUParticles2D" parent="."]
+material = SubResource("motes_flipbook")
+position = Vector2(160, 9)
+amount = 6
+lifetime = 5.0
+preprocess = 5.0
+emission_shape = 3
+emission_rect_extents = Vector2(130, 3)
+direction = Vector2(1, 0)
+spread = 60.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 0.6
+initial_velocity_max = 2.0
+fixed_fps = 12
+texture = ExtResource("20_motes")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="Ambient" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("ambient_lib")
+}
+autoplay = &"ambient"
+
+[node name="React" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("react_lib")
+}

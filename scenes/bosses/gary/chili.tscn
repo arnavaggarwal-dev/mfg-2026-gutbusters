@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/bullet.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/sprites/gary/chili.png" id="2_tex"]
+
+[sub_resource type="AtlasTexture" id="frames_0"]
+atlas = ExtResource("2_tex")
+region = Rect2(0, 0, 20, 14)
+
+[sub_resource type="AtlasTexture" id="frames_1"]
+atlas = ExtResource("2_tex")
+region = Rect2(20, 0, 20, 14)
+
+[sub_resource type="AtlasTexture" id="frames_2"]
+atlas = ExtResource("2_tex")
+region = Rect2(40, 0, 20, 14)
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("frames_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("frames_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("frames_2")
+}],
+"loop": true,
+"name": &"chili",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="shape"]
+radius = 5.0
+
+[sub_resource type="Gradient" id="trail"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.996, 0.906, 0.38, 1, 0.969, 0.463, 0.133, 0.8, 0.894, 0.231, 0.267, 0)
+
+[node name="Chili" instance=ExtResource("1_base")]
+z_index = 3
+kind = &"chili"
+face_velocity = true
+explodes = true
+damage = 40.0
+born_in = &"none"
+
+[node name="Sprite" parent="."]
+sprite_frames = SubResource("frames")
+animation = &"chili"
+
+[node name="Shape" parent="."]
+shape = SubResource("shape")
+
+[node name="Trail" parent="."]
+color_ramp = SubResource("trail")
+
+[node name="OnScreen" parent="."]
+rect = Rect2(-11, -8, 22, 16)

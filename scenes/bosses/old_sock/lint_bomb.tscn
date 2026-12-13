@@ -1,0 +1,91 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/bullet.tscn" id="1_base"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/old_sock/projectiles.tres" id="2_frames"]
+[ext_resource type="Script" path="res://scenes/bosses/old_sock/lint_bomb.gd" id="3_script"]
+
+[sub_resource type="CircleShape2D" id="lint_bomb_shape"]
+radius = 5.0
+
+[sub_resource type="Animation" id="b_arm"]
+resource_name = "arm"
+length = 1.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.1, 1.18, 1.26, 1.38, 1.46, 1.5, 1.53),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(1, 1), Vector2(1.25, 1.25), Vector2(1.5, 1.5), Vector2(1.25, 1.25), Vector2(1.5, 1.5), Vector2(1.25, 1.25), Vector2(1.5, 1.5), Vector2(1.75, 1.75)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"lint_bomb_armed"],
+"method": &"play"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:z_index")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [3, 0]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1, 1.55),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"halt"
+}, {
+"args": [],
+"method": &"burst"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="arm_lib"]
+_data = {
+&"arm": SubResource("b_arm")
+}
+
+[node name="LintBomb" instance=ExtResource("1_base")]
+script = ExtResource("3_script")
+kind = &"lint_bomb"
+damage = 34.0
+explodes = true
+
+[node name="Sprite" parent="."]
+sprite_frames = ExtResource("2_frames")
+animation = &"lint_bomb"
+
+[node name="Shape" parent="."]
+shape = SubResource("lint_bomb_shape")
+
+[node name="Anim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("arm_lib")
+}
+autoplay = &"arm"

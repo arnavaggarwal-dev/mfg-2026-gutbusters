@@ -1,0 +1,566 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/worm.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/old_sock/worm_head.png" id="2_head"]
+[ext_resource type="Texture2D" path="res://assets/sprites/old_sock/worm_yarn.png" id="3_yarn"]
+[ext_resource type="Texture2D" path="res://assets/sprites/old_sock/hole.png" id="4_hole"]
+
+[sub_resource type="CircleShape2D" id="head_shape"]
+radius = 6.0
+
+[sub_resource type="CircleShape2D" id="seg_shape"]
+radius = 4.0
+
+[sub_resource type="Gradient" id="dirt_ramp"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.173, 0.91, 0.961, 1, 0, 0.6, 0.859, 0)
+
+[sub_resource type="Animation" id="dig"]
+resource_name = "dig"
+length = 1.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hole:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hole:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 0.12, 0.22, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Hole:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Hole:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(1, 1)]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Hole/Dirt")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.22, 0.75),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"restart"
+}, {
+"args": [],
+"method": &"restart"
+}]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(1.1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"emerge"
+}]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Hole:offset")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.0, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(-1, 0), Vector2(1, 1), Vector2(-1, 0), Vector2(1, 1), Vector2(-1, 0), Vector2(1, 1), Vector2(-1, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="emerge"]
+resource_name = "emerge"
+length = 0.7
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hole:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hole:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Hole:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0, 0.35, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Head:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.2, 0.2), Vector2(1.3, 1.3), Vector2(1, 1)]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Hole/Dirt")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"restart"
+}]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Hole:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Hole:offset")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="burrow"]
+resource_name = "burrow"
+length = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hole:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 1.0),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hole:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Hole:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0, 0.8, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Head:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0, 0.15),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.2, 0.2)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Head:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.0, 0.16),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Hole/Dirt")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"restart"
+}]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Hole:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="snip"]
+resource_name = "snip"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head/Sprite:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.08, 0.16, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Color(4, 4, 4, 1), Color(1, 1, 1, 1), Color(3, 3, 3, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head/Sprite:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 0.3),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(1.35, 0.75), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Head/Sprite:offset")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0, 0.05, 0.1, 0.15, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(-2, 0), Vector2(2, 0), Vector2(-1, 0), Vector2(1, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="lib"]
+_data = {
+&"burrow": SubResource("burrow"),
+&"dig": SubResource("dig"),
+&"emerge": SubResource("emerge")
+}
+
+[sub_resource type="AnimationLibrary" id="head_lib"]
+_data = {
+&"snip": SubResource("snip")
+}
+
+[node name="Worm" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Hole" type="Sprite2D" parent="."]
+visible = false
+z_index = -1
+texture = ExtResource("4_hole")
+hframes = 4
+
+[node name="Dirt" type="CPUParticles2D" parent="Hole"]
+z_index = 2
+emitting = false
+amount = 12
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.9
+emission_shape = 3
+emission_rect_extents = Vector2(7, 2)
+direction = Vector2(0, -1)
+spread = 60.0
+gravity = Vector2(0, 220)
+initial_velocity_min = 40.0
+initial_velocity_max = 75.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color_ramp = SubResource("dirt_ramp")
+
+[node name="Segments" type="Node2D" parent="."]
+
+[node name="S1" type="Sprite2D" parent="Segments"]
+visible = false
+texture = ExtResource("3_yarn")
+hframes = 2
+
+[node name="Hit" type="Area2D" parent="Segments/S1" groups=["ground_hazard"]]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Segments/S1/Hit"]
+shape = SubResource("seg_shape")
+disabled = true
+
+[node name="S2" type="Sprite2D" parent="Segments"]
+visible = false
+texture = ExtResource("3_yarn")
+hframes = 2
+
+[node name="Hit" type="Area2D" parent="Segments/S2" groups=["ground_hazard"]]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Segments/S2/Hit"]
+shape = SubResource("seg_shape")
+disabled = true
+
+[node name="S3" type="Sprite2D" parent="Segments"]
+visible = false
+texture = ExtResource("3_yarn")
+hframes = 2
+
+[node name="Hit" type="Area2D" parent="Segments/S3" groups=["ground_hazard"]]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Segments/S3/Hit"]
+shape = SubResource("seg_shape")
+disabled = true
+
+[node name="S4" type="Sprite2D" parent="Segments"]
+visible = false
+texture = ExtResource("3_yarn")
+hframes = 2
+
+[node name="Hit" type="Area2D" parent="Segments/S4" groups=["ground_hazard"]]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Segments/S4/Hit"]
+shape = SubResource("seg_shape")
+disabled = true
+
+[node name="S5" type="Sprite2D" parent="Segments"]
+visible = false
+texture = ExtResource("3_yarn")
+hframes = 2
+
+[node name="Hit" type="Area2D" parent="Segments/S5" groups=["ground_hazard"]]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Segments/S5/Hit"]
+shape = SubResource("seg_shape")
+disabled = true
+
+[node name="S6" type="Sprite2D" parent="Segments"]
+visible = false
+texture = ExtResource("3_yarn")
+hframes = 2
+
+[node name="Hit" type="Area2D" parent="Segments/S6" groups=["ground_hazard"]]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Segments/S6/Hit"]
+shape = SubResource("seg_shape")
+disabled = true
+
+[node name="S7" type="Sprite2D" parent="Segments"]
+visible = false
+texture = ExtResource("3_yarn")
+hframes = 2
+
+[node name="Hit" type="Area2D" parent="Segments/S7" groups=["ground_hazard"]]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Segments/S7/Hit"]
+shape = SubResource("seg_shape")
+disabled = true
+
+[node name="S8" type="Sprite2D" parent="Segments"]
+visible = false
+texture = ExtResource("3_yarn")
+hframes = 2
+
+[node name="Hit" type="Area2D" parent="Segments/S8" groups=["ground_hazard"]]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Segments/S8/Hit"]
+shape = SubResource("seg_shape")
+disabled = true
+
+[node name="S9" type="Sprite2D" parent="Segments"]
+visible = false
+texture = ExtResource("3_yarn")
+hframes = 2
+
+[node name="Hit" type="Area2D" parent="Segments/S9" groups=["ground_hazard"]]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Segments/S9/Hit"]
+shape = SubResource("seg_shape")
+disabled = true
+
+[node name="S10" type="Sprite2D" parent="Segments"]
+visible = false
+texture = ExtResource("3_yarn")
+hframes = 2
+
+[node name="Hit" type="Area2D" parent="Segments/S10" groups=["ground_hazard"]]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Segments/S10/Hit"]
+shape = SubResource("seg_shape")
+disabled = true
+
+[node name="S11" type="Sprite2D" parent="Segments"]
+visible = false
+texture = ExtResource("3_yarn")
+hframes = 2
+
+[node name="Hit" type="Area2D" parent="Segments/S11" groups=["ground_hazard"]]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Segments/S11/Hit"]
+shape = SubResource("seg_shape")
+disabled = true
+
+[node name="S12" type="Sprite2D" parent="Segments"]
+visible = false
+texture = ExtResource("3_yarn")
+hframes = 2
+
+[node name="Hit" type="Area2D" parent="Segments/S12" groups=["ground_hazard"]]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Segments/S12/Hit"]
+shape = SubResource("seg_shape")
+disabled = true
+
+[node name="Head" type="Node2D" parent="."]
+visible = false
+
+[node name="Sprite" type="Sprite2D" parent="Head"]
+texture = ExtResource("2_head")
+hframes = 2
+
+[node name="Hit" type="Area2D" parent="Head" groups=["ground_hazard", "slappable"]]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Head/Hit"]
+shape = SubResource("head_shape")
+disabled = true
+
+[node name="Anim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("lib")
+}
+
+[node name="HeadAnim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("head_lib")
+}

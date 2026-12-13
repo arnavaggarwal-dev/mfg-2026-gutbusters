@@ -1,0 +1,107 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/game.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="5_hud"]
+[ext_resource type="Script" path="res://scripts/shake_camera.gd" id="6_cam"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/boss_fight.ogg" id="m_music"]
+
+[sub_resource type="RectangleShape2D" id="horizontal"]
+size = Vector2(340, 12)
+
+[sub_resource type="RectangleShape2D" id="vertical"]
+size = Vector2(12, 200)
+
+[sub_resource type="RectangleShape2D" id="horizontal_big"]
+size = Vector2(436, 12)
+
+[sub_resource type="RectangleShape2D" id="vertical_big"]
+size = Vector2(12, 254)
+
+[sub_resource type="FastNoiseLite" id="noise"]
+noise_type = 0
+frequency = 0.15
+
+[node name="Game" type="Node2D" groups=["game"]]
+script = ExtResource("1_script")
+
+[node name="ArenaSlot" type="Node2D" parent="."]
+z_index = -100
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(160, 16)
+shape = SubResource("horizontal")
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(160, 176)
+shape = SubResource("horizontal")
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(6, 90)
+shape = SubResource("vertical")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(314, 90)
+shape = SubResource("vertical")
+
+[node name="WallsBig" type="StaticBody2D" parent="."]
+collision_layer = 0
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="WallsBig"]
+position = Vector2(160, -11)
+shape = SubResource("horizontal_big")
+
+[node name="Bottom" type="CollisionShape2D" parent="WallsBig"]
+position = Vector2(160, 203)
+shape = SubResource("horizontal_big")
+
+[node name="Left" type="CollisionShape2D" parent="WallsBig"]
+position = Vector2(-42, 90)
+shape = SubResource("vertical_big")
+
+[node name="Right" type="CollisionShape2D" parent="WallsBig"]
+position = Vector2(362, 90)
+shape = SubResource("vertical_big")
+
+[node name="BossSlot" type="Node2D" parent="."]
+
+[node name="Trails" type="Node2D" parent="." groups=["trails_layer"]]
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+position = Vector2(160, 140)
+
+[node name="Bullets" type="Node2D" parent="." groups=["bullets_layer"]]
+
+[node name="Fx" type="Node2D" parent="." groups=["fx_layer"]]
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(160, 90)
+script = ExtResource("6_cam")
+noise = SubResource("noise")
+
+[node name="HUD" parent="." instance=ExtResource("5_hud")]
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("m_music")
+volume_db = -8.0
+
+[node name="GameOverDelay" type="Timer" parent="."]
+wait_time = 1.1
+one_shot = true
+ignore_time_scale = true
+
+[connection signal="hp_changed" from="Player" to="HUD" method="set_hp"]
+[connection signal="gut_changed" from="Player" to="HUD" method="set_gut"]
+[connection signal="gut_empty" from="Player" to="HUD" method="shake_gut"]
+[connection signal="died" from="Player" to="." method="_on_player_died"]
+[connection signal="gusted" from="Player" to="." method="_on_player_gusted"]
+[connection signal="hurt" from="Player" to="." method="_on_player_hurt"]
+[connection signal="charge_changed" from="Player" to="HUD" method="set_charge_preview"]
+[connection signal="grazed" from="Player" to="HUD" method="set_graze"]
+[connection signal="picked" from="HUD/Pause" to="." method="_on_pause_picked"]
+[connection signal="timeout" from="GameOverDelay" to="." method="_on_game_over_delay_timeout"]
+[connection signal="wiped_out" from="HUD" to="." method="_on_hud_wiped_out"]

@@ -1,0 +1,135 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bite_plate.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/chompers/rig/jaw_1.png" id="2_jaw"]
+[ext_resource type="Texture2D" path="res://assets/sprites/chompers/bite_tongue.png" id="3_tongue"]
+[ext_resource type="Texture2D" path="res://assets/sprites/chompers/floss.png" id="4_floss"]
+[ext_resource type="Texture2D" path="res://assets/sprites/chompers/floss_slack.png" id="5_slack"]
+[ext_resource type="Texture2D" path="res://assets/sprites/shadow.png" id="6_shadow"]
+
+[sub_resource type="SegmentShape2D" id="tie_seg"]
+resource_local_to_scene = true
+
+[sub_resource type="Gradient" id="drool_ramp"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.753, 0.796, 0.863, 0.8, 0.173, 0.91, 0.961, 0)
+
+[sub_resource type="Animation" id="p_hop"]
+resource_name = "hop"
+length = 0.35
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Plate:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.09, 0.17, 0.26),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, -6), Vector2(0, -10), Vector2(0, -6), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Plate:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="p_tongue"]
+resource_name = "tongue"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Tongue:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+
+[sub_resource type="AnimationLibrary" id="lib"]
+_data = {
+&"hop": SubResource("p_hop"),
+&"tongue": SubResource("p_tongue")
+}
+
+[node name="BitePlate" type="Node2D"]
+visible = false
+top_level = true
+script = ExtResource("1_script")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+z_index = -8
+position = Vector2(0, 8)
+rotation = 1.5708
+texture = ExtResource("6_shadow")
+
+[node name="Plate" type="Sprite2D" parent="."]
+texture = ExtResource("2_jaw")
+hframes = 2
+
+[node name="Drool" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 5
+lifetime = 0.5
+emission_shape = 3
+emission_rect_extents = Vector2(2, 20)
+direction = Vector2(0, 1)
+spread = 10.0
+gravity = Vector2(0, 60)
+initial_velocity_min = 2.0
+initial_velocity_max = 6.0
+color_ramp = SubResource("drool_ramp")
+
+[node name="Tongue" type="Sprite2D" parent="."]
+visible = false
+top_level = true
+z_index = -1
+texture = ExtResource("3_tongue")
+hframes = 3
+
+[node name="Tie" type="Node2D" parent="."]
+visible = false
+top_level = true
+
+[node name="Line" type="Line2D" parent="Tie"]
+texture_repeat = 2
+texture = ExtResource("4_floss")
+texture_mode = 1
+width = 2.0
+
+[node name="Slack" type="Sprite2D" parent="Tie"]
+texture = ExtResource("5_slack")
+hframes = 3
+frame = 2
+
+[node name="Hit" type="Area2D" parent="Tie"]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Tie/Hit"]
+shape = SubResource("tie_seg")
+disabled = true
+
+[node name="Anim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("lib")
+}
+
+[node name="TongueAnim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("lib")
+}

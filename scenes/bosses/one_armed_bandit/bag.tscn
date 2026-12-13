@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/bullet.tscn" id="1_base"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/one_armed_bandit/projectiles.tres" id="2_frames"]
+
+[sub_resource type="CircleShape2D" id="bag_shape"]
+radius = 5.0
+
+[node name="Bag" instance=ExtResource("1_base")]
+z_index = 9
+collision_layer = 0
+kind = &"bag"
+damage = 30.0
+fx_theme = &"dust"
+fx_tint = Color(0.761, 0.522, 0.412, 1)
+born_in = &"none"
+
+[node name="Sprite" parent="."]
+sprite_frames = ExtResource("2_frames")
+animation = &"bag_cherry"
+
+[node name="Shape" parent="."]
+shape = SubResource("bag_shape")

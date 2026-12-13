@@ -1,0 +1,134 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/pixel_sprite.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/overlord_held.gd" id="9_held"]
+[ext_resource type="Texture2D" path="res://assets/sprites/game_overlord/poof.png" id="2_poof"]
+[ext_resource type="Shader" path="res://shaders/rig.gdshader" id="3_rig"]
+[ext_resource type="Texture2D" path="res://assets/sprites/game_overlord/jet.png" id="4_art"]
+[ext_resource type="Texture2D" path="res://assets/sprites/game_overlord/jet_flame.png" id="5_flame"]
+[ext_resource type="Texture2D" path="res://assets/sprites/game_overlord/jet_climb.png" id="6_climb"]
+[ext_resource type="Texture2D" path="res://assets/sprites/shadow.png" id="7_shadow"]
+
+[sub_resource type="ShaderMaterial" id="clean"]
+shader = ExtResource("3_rig")
+shader_parameter/flash = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="CircleShape2D" id="hit"]
+radius = 5.0
+
+[sub_resource type="Animation" id="k_flicker"]
+resource_name = "flicker"
+length = 0.167
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Climb:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="Animation" id="k_poof"]
+resource_name = "poof"
+length = 0.333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Poof:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Poof:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.083, 0.167, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Art:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="kit_lib"]
+_data = {
+&"flicker": SubResource("k_flicker"),
+&"poof": SubResource("k_poof")
+}
+
+[node name="Jet" type="Node2D"]
+script = ExtResource("1_script")
+mode = &"jet"
+texture_filter = 2
+
+[node name="Shadow" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.6)
+position = Vector2(0, 8)
+scale = Vector2(0.25, 0.5)
+texture = ExtResource("7_shadow")
+
+[node name="Art" type="Sprite2D" parent="."]
+material = SubResource("clean")
+texture = ExtResource("4_art")
+hframes = 24
+
+[node name="Flame" type="Sprite2D" parent="Art"]
+material = SubResource("clean")
+texture = ExtResource("5_flame")
+hframes = 16
+
+[node name="Climb" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("clean")
+texture = ExtResource("6_climb")
+hframes = 2
+
+[node name="Poof" type="Sprite2D" parent="."]
+visible = false
+z_index = 6
+texture = ExtResource("2_poof")
+hframes = 4
+
+[node name="Hit" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Hit"]
+position = Vector2(0, 0)
+shape = SubResource("hit")
+
+[node name="Anim" type="AnimationPlayer" parent="."]
+callback_mode_process = 2
+libraries = {
+&"": SubResource("kit_lib")
+}
+
+[node name="Held" type="Node" parent="."]
+script = ExtResource("9_held")
+targets = Array[NodePath]([NodePath("../Art"), NodePath("../Shadow"), NodePath("../Climb"), NodePath("../Hit")])
+players = Array[NodePath]([NodePath("../Anim")])

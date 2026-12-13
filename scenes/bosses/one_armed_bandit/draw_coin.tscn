@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/bullet.tscn" id="1_base"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/one_armed_bandit/projectiles.tres" id="2_frames"]
+[ext_resource type="Script" path="res://scripts/bandit_coin.gd" id="3_script"]
+
+[sub_resource type="CircleShape2D" id="draw_coin_shape"]
+radius = 3.0
+
+[node name="DrawCoin" instance=ExtResource("1_base")]
+z_index = 9
+script = ExtResource("3_script")
+kind = &"draw_coin"
+damage = 16.0
+trail = true
+fx_theme = &"dust"
+fx_tint = Color(0.753, 0.796, 0.863, 1)
+born_in = &"dust"
+
+[node name="Sprite" parent="."]
+sprite_frames = ExtResource("2_frames")
+animation = &"draw_coin"
+
+[node name="Shape" parent="."]
+shape = SubResource("draw_coin_shape")

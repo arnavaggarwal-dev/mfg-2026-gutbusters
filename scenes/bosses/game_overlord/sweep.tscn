@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/bullet.tscn" id="1_base"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/game_overlord/projectiles.tres" id="2_frames"]
+
+[sub_resource type="CircleShape2D" id="sweep_shape"]
+radius = 3.5
+
+[node name="Sweep" instance=ExtResource("1_base")]
+z_index = 7
+kind = &"sweep"
+damage = 10.0
+ground = true
+fx_theme = &"dust"
+fx_tint = Color(0.918, 0.831, 0.667, 1)
+
+[node name="Sprite" parent="."]
+sprite_frames = ExtResource("2_frames")
+animation = &"sweep"
+
+[node name="Shape" parent="."]
+shape = SubResource("sweep_shape")

@@ -1,0 +1,275 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/strand.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/old_chewy/strand_specks.png" id="2_specks"]
+[ext_resource type="Texture2D" path="res://assets/sprites/old_chewy/blob.png" id="3_blob"]
+[ext_resource type="Texture2D" path="res://assets/sprites/old_chewy/blob_2.png" id="4_blob_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/old_chewy/blob_3.png" id="5_blob_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/shadow.png" id="6_shadow"]
+
+[sub_resource type="SegmentShape2D" id="run_a"]
+resource_local_to_scene = true
+
+[sub_resource type="SegmentShape2D" id="run_b"]
+resource_local_to_scene = true
+
+[sub_resource type="Animation" id="a_fling"]
+resource_name = "fling"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:flight")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083, 0.167, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0.0, 0.333, 0.667, 1.0]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.25),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_anchored"
+}]
+}
+
+[sub_resource type="Animation" id="a_snap"]
+resource_name = "snap"
+length = 0.12
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:droop")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.12),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [4.0, -1.0, 0.0]
+}
+
+[sub_resource type="Animation" id="a_sag"]
+resource_name = "sag"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:droop")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083, 0.167, 0.25, 0.333, 0.417, 0.5, 0.583, 0.667, 0.75, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.0, 2.0, 4.0, 6.0, 4.056, 2.111, 0.167, -0.867, -0.533, -0.2, 0.0]
+}
+
+[sub_resource type="Animation" id="a_slack"]
+resource_name = "slack"
+length = 0.45
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:droop")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083, 0.167, 0.25, 0.333, 0.417),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.0, 1.852, 3.704, 5.556, 7.407, 9.259]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.083, 0.167, 0.25, 0.333, 0.417),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0.8), Color(1, 1, 1, 0.467), Color(1, 1, 1, 0.133)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.45),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="Animation" id="a_fizzle"]
+resource_name = "fizzle"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083, 0.167, 0.25, 0.333, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0.933), Color(1, 1, 1, 0.6), Color(1, 1, 1, 0.267), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="lib"]
+_data = {
+&"fizzle": SubResource("a_fizzle"),
+&"fling": SubResource("a_fling"),
+&"sag": SubResource("a_sag"),
+&"slack": SubResource("a_slack"),
+&"snap": SubResource("a_snap")
+}
+
+[sub_resource type="Animation" id="a_ring"]
+resource_name = "ring"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:ring")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [4.0, -3.0, 2.0, -1.0, 1.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Shine:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Color(2, 2, 2, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="ring_lib"]
+_data = {
+&"ring": SubResource("a_ring")
+}
+
+[node name="Strand" type="Node2D"]
+z_index = -6
+z_as_relative = false
+top_level = true
+script = ExtResource("1_script")
+blob_textures = Array[Texture2D]([ExtResource("3_blob"), ExtResource("4_blob_2"), ExtResource("5_blob_3")])
+
+[node name="ShadowA" type="Sprite2D" parent="."]
+visible = false
+z_index = -1
+modulate = Color(0.094, 0.078, 0.145, 0.55)
+scale = Vector2(0.2, 0.12)
+texture = ExtResource("6_shadow")
+
+[node name="ShadowB" type="Sprite2D" parent="."]
+visible = false
+z_index = -1
+modulate = Color(0.094, 0.078, 0.145, 0.55)
+scale = Vector2(0.2, 0.12)
+texture = ExtResource("6_shadow")
+
+[node name="Edge" type="Line2D" parent="."]
+width = 5.0
+
+[node name="Line" type="Line2D" parent="."]
+width = 3.0
+
+[node name="Shine" type="Line2D" parent="."]
+width = 1.0
+
+[node name="Specks" type="Line2D" parent="."]
+width = 1.0
+texture_repeat = 2
+texture = ExtResource("2_specks")
+texture_mode = 1
+
+[node name="BlobA" type="Sprite2D" parent="."]
+z_index = 16
+texture = ExtResource("3_blob")
+hframes = 4
+
+[node name="BlobB" type="Sprite2D" parent="."]
+z_index = 16
+texture = ExtResource("3_blob")
+hframes = 4
+
+[node name="Wall" type="StaticBody2D" parent="."]
+collision_layer = 256
+collision_mask = 0
+
+[node name="SegA" type="CollisionShape2D" parent="Wall"]
+shape = SubResource("run_a")
+disabled = true
+
+[node name="SegB" type="CollisionShape2D" parent="Wall"]
+shape = SubResource("run_b")
+disabled = true
+
+[node name="Catch" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="SegA" type="CollisionShape2D" parent="Catch"]
+shape = SubResource("run_a")
+disabled = true
+
+[node name="SegB" type="CollisionShape2D" parent="Catch"]
+shape = SubResource("run_b")
+disabled = true
+
+[node name="Grip" type="Node2D" parent="."]
+
+[node name="Anim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("lib")
+}
+
+[node name="RingAnim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("ring_lib")
+}
+
+[connection signal="area_entered" from="Catch" to="." method="_on_catch_area_entered"]

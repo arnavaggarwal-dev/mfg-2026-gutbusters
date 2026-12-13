@@ -1,0 +1,152 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dpifejkbanbvc"]
+
+[ext_resource type="Texture2D" uid="uid://bpuug1xvy6ch1" path="res://assets/sprites/old_sock/bubble.png" id="1_bubble"]
+[ext_resource type="Texture2D" uid="uid://c5h2e5wfxo76u" path="res://assets/sprites/old_sock/droplet.png" id="2_droplet"]
+[ext_resource type="Texture2D" uid="uid://kbvsq20bupc1" path="res://assets/sprites/old_sock/lint.png" id="3_lint"]
+[ext_resource type="Texture2D" uid="uid://b8syx4ek40md6" path="res://assets/sprites/old_sock/lint_bomb.png" id="4_lint_bomb"]
+[ext_resource type="Texture2D" uid="uid://d00fxfwajf7dd" path="res://assets/sprites/old_sock/toenail.png" id="5_toenail"]
+
+[sub_resource type="AtlasTexture" id="bubble_0"]
+atlas = ExtResource("1_bubble")
+region = Rect2(0, 0, 14, 14)
+
+[sub_resource type="AtlasTexture" id="bubble_1"]
+atlas = ExtResource("1_bubble")
+region = Rect2(14, 0, 14, 14)
+
+[sub_resource type="AtlasTexture" id="bubble_2"]
+atlas = ExtResource("1_bubble")
+region = Rect2(28, 0, 14, 14)
+
+[sub_resource type="AtlasTexture" id="bubble_3"]
+atlas = ExtResource("1_bubble")
+region = Rect2(42, 0, 14, 14)
+
+[sub_resource type="AtlasTexture" id="droplet_0"]
+atlas = ExtResource("2_droplet")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="droplet_1"]
+atlas = ExtResource("2_droplet")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="lint_0"]
+atlas = ExtResource("3_lint")
+region = Rect2(0, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="lint_1"]
+atlas = ExtResource("3_lint")
+region = Rect2(12, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="lint_2"]
+atlas = ExtResource("3_lint")
+region = Rect2(24, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="lint_3"]
+atlas = ExtResource("3_lint")
+region = Rect2(36, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="lint_bomb_0"]
+atlas = ExtResource("4_lint_bomb")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="lint_bomb_1"]
+atlas = ExtResource("4_lint_bomb")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="lint_bomb_armed_2"]
+atlas = ExtResource("4_lint_bomb")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="lint_bomb_armed_3"]
+atlas = ExtResource("4_lint_bomb")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="toenail_0"]
+atlas = ExtResource("5_toenail")
+region = Rect2(0, 0, 10, 10)
+
+[sub_resource type="AtlasTexture" id="toenail_1"]
+atlas = ExtResource("5_toenail")
+region = Rect2(10, 0, 10, 10)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("bubble_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("bubble_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("bubble_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("bubble_3")
+}],
+"loop": 1,
+"name": &"bubble",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("droplet_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("droplet_1")
+}],
+"loop": 1,
+"name": &"droplet",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("lint_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("lint_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("lint_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("lint_3")
+}],
+"loop": 1,
+"name": &"lint",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("lint_bomb_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("lint_bomb_1")
+}],
+"loop": 1,
+"name": &"lint_bomb",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("lint_bomb_armed_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("lint_bomb_armed_3")
+}],
+"loop": 1,
+"name": &"lint_bomb_armed",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("toenail_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("toenail_1")
+}],
+"loop": 1,
+"name": &"toenail",
+"speed": 10.0
+}]

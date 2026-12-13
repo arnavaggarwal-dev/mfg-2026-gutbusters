@@ -1,0 +1,205 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/explosion.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/explosion.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fx/ring.png" id="3_ring"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fx/smoke.png" id="4_smoke"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fx/speed_line.png" id="5_line"]
+
+[sub_resource type="CircleShape2D" id="shape"]
+radius = 20.0
+
+[sub_resource type="Gradient" id="debris"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(0.996, 0.906, 0.38, 1, 0.969, 0.463, 0.133, 1, 0.243, 0.153, 0.192, 1)
+
+[sub_resource type="Gradient" id="ring"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.996, 0.906, 0.38, 1, 0.969, 0.463, 0.133, 0)
+
+[sub_resource type="Gradient" id="spark"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.35, 0.7, 0.85)
+colors = PackedColorArray(1, 1, 1, 1, 0.996, 0.906, 0.38, 1, 0.969, 0.463, 0.133, 1, 0.969, 0.463, 0.133, 0)
+
+[sub_resource type="Gradient" id="smoke_fade"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.75, 0.85, 0.92)
+colors = PackedColorArray(1, 1, 1, 0.9, 1, 1, 1, 0, 1, 1, 1, 0.9, 1, 1, 1, 0)
+
+[sub_resource type="CanvasItemMaterial" id="smoke_frames"]
+particles_animation = true
+particles_anim_h_frames = 3
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Animation" id="boom"]
+resource_name = "boom"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.17, 0.24, 0.32, 0.41, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Shape:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Shock:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.035, 0.07, 0.11, 0.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Shock:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.19),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Shock:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.07),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 1), Color(0.996, 0.906, 0.38, 1)]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.8),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="lib"]
+_data = {
+&"boom": SubResource("boom")
+}
+
+[node name="Explosion" type="Area2D"]
+z_index = 5
+collision_layer = 32
+collision_mask = 20
+monitorable = false
+script = ExtResource("1_script")
+
+[node name="Smoke" type="CPUParticles2D" parent="."]
+material = SubResource("smoke_frames")
+amount = 5
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.8
+texture = ExtResource("4_smoke")
+emission_shape = 1
+emission_sphere_radius = 7.0
+direction = Vector2(0, -1)
+spread = 70.0
+gravity = Vector2(0, -24)
+initial_velocity_min = 6.0
+initial_velocity_max = 20.0
+damping_min = 10.0
+damping_max = 20.0
+color_ramp = SubResource("smoke_fade")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+hframes = 8
+
+[node name="Shock" type="Sprite2D" parent="."]
+texture = ExtResource("3_ring")
+hframes = 5
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("shape")
+
+[node name="Debris" type="CPUParticles2D" parent="."]
+amount = 10
+lifetime = 0.55
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, 220)
+initial_velocity_min = 50.0
+initial_velocity_max = 110.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color_ramp = SubResource("debris")
+
+[node name="Ring" type="CPUParticles2D" parent="."]
+amount = 18
+lifetime = 0.22
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 150.0
+initial_velocity_max = 170.0
+damping_min = 500.0
+damping_max = 600.0
+color_ramp = SubResource("ring")
+
+[node name="Sparks" type="CPUParticles2D" parent="."]
+amount = 7
+lifetime = 0.25
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("5_line")
+particle_flag_align_y = true
+spread = 180.0
+gravity = Vector2(0, 90)
+initial_velocity_min = 110.0
+initial_velocity_max = 190.0
+damping_min = 380.0
+damping_max = 450.0
+color_ramp = SubResource("spark")
+
+[node name="Anim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("lib")
+}
+autoplay = &"boom"
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

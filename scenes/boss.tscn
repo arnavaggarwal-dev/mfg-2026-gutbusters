@@ -1,0 +1,137 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/boss.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/shadow.png" id="3_shadow"]
+[ext_resource type="Shader" path="res://shaders/flash.gdshader" id="5_flash"]
+[ext_resource type="PackedScene" path="res://scenes/fx/hit_react.tscn" id="6_hit_react"]
+
+[sub_resource type="Curve2D" id="route"]
+_data = {
+"points": PackedVector2Array(-13.3333, 0, 13.3333, 0, 160, 44, 0, -1.3333, 0, 1.3333, 200, 48, 13.3333, 0, -13.3333, 0, 160, 52, 0, 1.3333, 0, -1.3333, 120, 48, -13.3333, 0, 13.3333, 0, 160, 44)
+}
+point_count = 5
+
+[sub_resource type="ShaderMaterial" id="flash"]
+shader = ExtResource("5_flash")
+shader_parameter/flash = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="CircleShape2D" id="hurt"]
+radius = 26.0
+
+[sub_resource type="CircleShape2D" id="contact"]
+radius = 16.0
+
+[sub_resource type="Animation" id="route_anim"]
+resource_name = "route"
+length = 16.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Route/Follow:progress_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 16),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="move_lib"]
+_data = {
+&"route": SubResource("route_anim")
+}
+
+[node name="Boss" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Route" type="Path2D" parent="."]
+curve = SubResource("route")
+
+[node name="Follow" type="PathFollow2D" parent="Route"]
+position = Vector2(160, 44)
+rotates = false
+
+[node name="Body" type="Node2D" parent="Route/Follow"]
+unique_name_in_owner = true
+
+[node name="Shadow" type="Sprite2D" parent="Route/Follow/Body"]
+position = Vector2(0, 28)
+texture = ExtResource("3_shadow")
+
+[node name="LandMark" type="Sprite2D" parent="Route/Follow/Body"]
+unique_name_in_owner = true
+visible = false
+top_level = true
+modulate = Color(0.894, 0.231, 0.267, 0.85)
+texture = ExtResource("3_shadow")
+
+[node name="Visual" type="Node2D" parent="Route/Follow/Body"]
+unique_name_in_owner = true
+
+[node name="Aura" type="CPUParticles2D" parent="Route/Follow/Body/Visual"]
+unique_name_in_owner = true
+fixed_fps = 12
+emitting = false
+amount = 18
+lifetime = 0.9
+emission_shape = 2
+emission_sphere_radius = 26.0
+direction = Vector2(0, -1)
+spread = 25.0
+gravity = Vector2(0, -40)
+initial_velocity_min = 4.0
+initial_velocity_max = 14.0
+scale_amount_min = 1.0
+scale_amount_max = 2.5
+
+[node name="Sprite" type="Sprite2D" parent="Route/Follow/Body/Visual"]
+material = SubResource("flash")
+
+[node name="Mouth" type="Marker2D" parent="Route/Follow/Body/Visual"]
+unique_name_in_owner = true
+
+[node name="Hurtbox" type="Area2D" parent="Route/Follow/Body" groups=["boss_hurtbox"]]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Route/Follow/Body/Hurtbox"]
+shape = SubResource("hurt")
+
+[node name="BodyHit" type="Area2D" parent="Route/Follow/Body"]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Route/Follow/Body/BodyHit"]
+position = Vector2(0, 4)
+shape = SubResource("contact")
+
+[node name="MoveAnim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("move_lib")
+}
+autoplay = &"route"
+
+[node name="AttackAnim" type="AnimationPlayer" parent="."]
+
+[node name="HitReact" parent="." instance=ExtResource("6_hit_react")]
+
+[node name="GapTimer" type="Timer" parent="."]
+wait_time = 1.6
+one_shot = true
+
+[node name="StaggerWindow" type="Timer" parent="."]
+wait_time = 0.6
+one_shot = true
+
+[node name="StaggerCooldown" type="Timer" parent="."]
+wait_time = 4.0
+one_shot = true
+
+[connection signal="animation_finished" from="AttackAnim" to="." method="_on_attack_anim_animation_finished"]
+[connection signal="timeout" from="GapTimer" to="." method="_on_gap_timer_timeout"]
+[connection signal="timeout" from="StaggerWindow" to="." method="_on_stagger_window_timeout"]

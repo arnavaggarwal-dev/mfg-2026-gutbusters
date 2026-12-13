@@ -1,0 +1,180 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/dung_fu/clod.png" id="1_clod"]
+[ext_resource type="Texture2D" path="res://assets/sprites/dung_fu/grit.png" id="2_grit"]
+[ext_resource type="Texture2D" path="res://assets/sprites/dung_fu/nugget.png" id="3_nugget"]
+[ext_resource type="Texture2D" path="res://assets/sprites/dung_fu/pebble.png" id="4_pebble"]
+[ext_resource type="Texture2D" path="res://assets/sprites/dung_fu/pin.png" id="5_pin"]
+
+[sub_resource type="AtlasTexture" id="nugget_0"]
+atlas = ExtResource("3_nugget")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="nugget_1"]
+atlas = ExtResource("3_nugget")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="nugget_2"]
+atlas = ExtResource("3_nugget")
+region = Rect2(16, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="nugget_3"]
+atlas = ExtResource("3_nugget")
+region = Rect2(24, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="grit_0"]
+atlas = ExtResource("2_grit")
+region = Rect2(0, 0, 5, 5)
+
+[sub_resource type="AtlasTexture" id="grit_1"]
+atlas = ExtResource("2_grit")
+region = Rect2(5, 0, 5, 5)
+
+[sub_resource type="AtlasTexture" id="clod_0"]
+atlas = ExtResource("1_clod")
+region = Rect2(0, 0, 10, 9)
+
+[sub_resource type="AtlasTexture" id="clod_1"]
+atlas = ExtResource("1_clod")
+region = Rect2(10, 0, 10, 9)
+
+[sub_resource type="AtlasTexture" id="clod_2"]
+atlas = ExtResource("1_clod")
+region = Rect2(20, 0, 10, 9)
+
+[sub_resource type="AtlasTexture" id="clod_3"]
+atlas = ExtResource("1_clod")
+region = Rect2(30, 0, 10, 9)
+
+[sub_resource type="AtlasTexture" id="pin_0"]
+atlas = ExtResource("5_pin")
+region = Rect2(0, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="pin_1"]
+atlas = ExtResource("5_pin")
+region = Rect2(12, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="pin_fly_2"]
+atlas = ExtResource("5_pin")
+region = Rect2(24, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="pin_fly_3"]
+atlas = ExtResource("5_pin")
+region = Rect2(36, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="pin_fly_4"]
+atlas = ExtResource("5_pin")
+region = Rect2(48, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="pin_fly_5"]
+atlas = ExtResource("5_pin")
+region = Rect2(60, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="pebble_0"]
+atlas = ExtResource("4_pebble")
+region = Rect2(0, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="pebble_1"]
+atlas = ExtResource("4_pebble")
+region = Rect2(12, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="pebble_2"]
+atlas = ExtResource("4_pebble")
+region = Rect2(24, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="pebble_3"]
+atlas = ExtResource("4_pebble")
+region = Rect2(36, 0, 12, 12)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("nugget_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("nugget_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("nugget_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("nugget_3")
+}],
+"loop": true,
+"name": &"nugget",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("grit_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("grit_1")
+}],
+"loop": true,
+"name": &"grit",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("clod_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("clod_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("clod_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("clod_3")
+}],
+"loop": true,
+"name": &"clod",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("pin_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("pin_1")
+}],
+"loop": true,
+"name": &"pin",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("pin_fly_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("pin_fly_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("pin_fly_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("pin_fly_5")
+}],
+"loop": true,
+"name": &"pin_fly",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("pebble_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("pebble_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("pebble_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("pebble_3")
+}],
+"loop": true,
+"name": &"pebble",
+"speed": 10.0
+}]

@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/bullet.tscn" id="1_base"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/one_armed_bandit/projectiles.tres" id="2_frames"]
+
+[sub_resource type="CircleShape2D" id="gas_shape"]
+radius = 4.0
+
+[node name="Gas" instance=ExtResource("1_base")]
+z_index = 9
+collision_layer = 0
+kind = &"gas"
+damage = 6.0
+fx_theme = &"dust"
+fx_tint = Color(0.388, 0.78, 0.302, 1)
+born_in = &"dust"
+
+[node name="Sprite" parent="."]
+sprite_frames = ExtResource("2_frames")
+animation = &"gas"
+
+[node name="Shape" parent="."]
+shape = SubResource("gas_shape")

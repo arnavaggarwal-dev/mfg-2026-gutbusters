@@ -1,0 +1,256 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/arena.gd" id="0_react"]
+[ext_resource type="Texture2D" path="res://assets/sprites/arenas/old_sock_bg.png" id="1_bg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/arenas/old_sock_machine1.png" id="2_machine1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/arenas/old_sock_machine2.png" id="3_machine2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/arenas/old_sock_machine3.png" id="4_machine3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/arenas/old_sock_basket.png" id="5_basket"]
+[ext_resource type="Texture2D" path="res://assets/sprites/arenas/old_sock_bubbles1.png" id="20_bubbles1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/arenas/old_sock_bubbles2.png" id="21_bubbles2"]
+
+[sub_resource type="CanvasItemMaterial" id="bubbles1_flipbook"]
+particles_animation = true
+particles_anim_h_frames = 4
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="CanvasItemMaterial" id="bubbles2_flipbook"]
+particles_animation = true
+particles_anim_h_frames = 4
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Animation" id="ambient"]
+resource_name = "ambient"
+length = 2.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Machine1:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.24, 0.36, 0.48, 0.6, 0.72, 0.84, 0.96, 1.08, 1.2, 1.32, 1.44, 1.56, 1.68, 1.8, 1.92, 2.04, 2.16, 2.28),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Machine2:frame")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.24, 0.36, 0.48, 0.6, 0.72, 0.84, 0.96, 1.08, 1.2, 1.32, 1.44, 1.56, 1.68, 1.8, 1.92, 2.04, 2.16, 2.28),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Machine3:frame")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.05, 1.2, 1.35, 1.5, 1.65, 1.8, 1.95, 2.1, 2.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="ambient_lib"]
+_data = {
+&"ambient": SubResource("ambient")
+}
+
+[sub_resource type="Animation" id="react_jolt"]
+resource_name = "jolt"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Machine1:offset")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(1, 0), Vector2(-1, 0), Vector2(1, 0), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Machine2:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.05, 0.1, 0.15, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(1, 0), Vector2(-1, 0), Vector2(1, 0), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Machine3:offset")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(1, 0), Vector2(-1, 0), Vector2(1, 0), Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Basket:offset")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Vector2(0, -2), Vector2(0, -1), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="react_thud"]
+resource_name = "thud"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Machine1:offset")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(0, -1), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Machine2:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.06),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(0, -1), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Machine3:offset")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.06),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(0, -1), Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Basket:offset")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.08),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(0, -1), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="react_lib"]
+_data = {
+&"jolt": SubResource("react_jolt"),
+&"thud": SubResource("react_thud")
+}
+
+[node name="OldSockArena" type="Node2D" groups=["arena"]]
+script = ExtResource("0_react")
+
+[node name="Backdrop" type="Sprite2D" parent="."]
+texture = ExtResource("1_bg")
+centered = false
+
+[node name="Machine1" type="Sprite2D" parent="."]
+position = Vector2(240, 23)
+texture = ExtResource("2_machine1")
+centered = false
+hframes = 4
+
+[node name="Machine2" type="Sprite2D" parent="."]
+position = Vector2(263, 23)
+texture = ExtResource("3_machine2")
+centered = false
+hframes = 4
+
+[node name="Machine3" type="Sprite2D" parent="."]
+position = Vector2(286, 23)
+texture = ExtResource("4_machine3")
+centered = false
+hframes = 4
+
+[node name="Basket" type="Sprite2D" parent="."]
+position = Vector2(219, 34)
+texture = ExtResource("5_basket")
+centered = false
+hframes = 1
+
+[node name="Bubbles1" type="CPUParticles2D" parent="."]
+material = SubResource("bubbles1_flipbook")
+position = Vector2(250, 29)
+amount = 2
+lifetime = 0.9
+preprocess = 0.9
+emission_shape = 3
+emission_rect_extents = Vector2(3, 1)
+direction = Vector2(0, -1)
+spread = 25.0
+gravity = Vector2(0, -1)
+initial_velocity_min = 3.0
+initial_velocity_max = 5.0
+fixed_fps = 12
+texture = ExtResource("20_bubbles1")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="Bubbles2" type="CPUParticles2D" parent="."]
+material = SubResource("bubbles2_flipbook")
+position = Vector2(273, 29)
+amount = 2
+lifetime = 0.9
+preprocess = 0.9
+emission_shape = 3
+emission_rect_extents = Vector2(3, 1)
+direction = Vector2(0, -1)
+spread = 25.0
+gravity = Vector2(0, -1)
+initial_velocity_min = 3.0
+initial_velocity_max = 5.0
+fixed_fps = 12
+texture = ExtResource("21_bubbles2")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="Ambient" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("ambient_lib")
+}
+autoplay = &"ambient"
+
+[node name="React" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("react_lib")
+}

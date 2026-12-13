@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/lob.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/bandit_lob.gd" id="2_script"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/one_armed_bandit/projectiles.tres" id="3_frames"]
+[ext_resource type="Shader" path="res://shaders/rig.gdshader" id="5_rig"]
+
+[sub_resource type="ShaderMaterial" id="clean"]
+shader = ExtResource("5_rig")
+shader_parameter/flash = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[node name="BagLob" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+squash = false
+
+[node name="Puddle" parent="."]
+self_modulate = Color(1, 1, 1, 0)
+
+[node name="Sprite" parent="."]
+texture_filter = 2
+material = SubResource("clean")
+sprite_frames = ExtResource("3_frames")
+animation = &"bag_cherry_turn"
+
+[node name="Splash" parent="."]
+modulate = Color(0.761, 0.522, 0.412, 1)
+
+[node name="Hit" parent="."]
+collision_layer = 0

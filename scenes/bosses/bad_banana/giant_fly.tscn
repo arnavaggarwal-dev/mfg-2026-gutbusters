@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/bullet.tscn" id="1_base"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/bad_banana/projectiles.tres" id="2_frames"]
+[ext_resource type="Script" path="res://scenes/bosses/bad_banana/giant_fly.gd" id="3_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bad_banana/zip.png" id="4_zip"]
+
+[sub_resource type="Animation" id="a_zip"]
+resource_name = "zip"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite/Zip:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite/Zip:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="zip_lib"]
+_data = {
+&"zip": SubResource("a_zip")
+}
+
+
+[sub_resource type="CircleShape2D" id="giant_fly_shape"]
+radius = 8.0
+
+[node name="GiantFly" instance=ExtResource("1_base")]
+script = ExtResource("3_script")
+kind = &"giant_fly"
+damage = 70.0
+fx_theme = &"dust"
+fx_tint = Color(0.722, 0.435, 0.314, 1)
+born_in = &"none"
+
+[node name="Sprite" parent="."]
+sprite_frames = ExtResource("2_frames")
+animation = &"giant_fly"
+
+[node name="Shape" parent="."]
+shape = SubResource("giant_fly_shape")
+
+[node name="Zip" type="Sprite2D" parent="Sprite"]
+visible = false
+z_index = -1
+position = Vector2(-20, 0)
+texture = ExtResource("4_zip")
+hframes = 2
+
+[node name="ZipAnim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("zip_lib")
+}
+
+[node name="Life" parent="."]
+wait_time = 14.0

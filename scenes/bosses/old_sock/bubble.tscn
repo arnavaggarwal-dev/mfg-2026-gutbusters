@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/bullet.tscn" id="1_base"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/old_sock/projectiles.tres" id="2_frames"]
+[ext_resource type="Script" path="res://scenes/bosses/old_sock/bubble.gd" id="3_script"]
+
+[sub_resource type="CircleShape2D" id="bubble_shape"]
+radius = 5.0
+
+[node name="Bubble" instance=ExtResource("1_base")]
+script = ExtResource("3_script")
+kind = &"bubble"
+
+[node name="Sprite" parent="."]
+sprite_frames = ExtResource("2_frames")
+animation = &"bubble"
+
+[node name="Shape" parent="."]
+shape = SubResource("bubble_shape")
+
+[node name="Life" parent="."]
+wait_time = 7.0

@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/bullet.tscn" id="1_base"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/game_overlord/projectiles.tres" id="2_frames"]
+[ext_resource type="Script" path="res://scripts/overlord_token.gd" id="3_script"]
+
+[sub_resource type="CircleShape2D" id="crust_shape"]
+radius = 4.0
+
+[node name="Crust" instance=ExtResource("1_base")]
+z_index = 7
+script = ExtResource("3_script")
+kind = &"crust"
+damage = 20.0
+ground = true
+fx_theme = &"dust"
+fx_tint = Color(0.894, 0.651, 0.447, 1)
+
+[node name="Sprite" parent="."]
+sprite_frames = ExtResource("2_frames")
+animation = &"crust"
+
+[node name="Shape" parent="."]
+shape = SubResource("crust_shape")

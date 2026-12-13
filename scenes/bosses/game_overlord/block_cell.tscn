@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/block_cell.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/game_overlord/piece_cells.png" id="2_art"]
+[ext_resource type="Texture2D" path="res://assets/sprites/game_overlord/poof.png" id="3_poof"]
+
+[sub_resource type="RectangleShape2D" id="cell"]
+size = Vector2(10, 10)
+
+[node name="BlockCell" type="StaticBody2D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_script")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("cell")
+
+[node name="Art" type="Sprite2D" parent="."]
+texture = ExtResource("2_art")
+hframes = 5
+
+[node name="Dust" type="Sprite2D" parent="."]
+visible = false
+z_index = 6
+texture = ExtResource("3_poof")
+hframes = 4
+
+[node name="Toot" type="Marker2D" parent="." groups=["toot_target"]]
+
+[node name="Crumble" type="Timer" parent="."]
+wait_time = 0.3
+one_shot = true
+
+[connection signal="timeout" from="Crumble" to="." method="queue_free"]

@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/bosses/gary/gas_wave.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/gary/wave_gas.png" id="2_bits"]
+
+[ext_resource type="Shader" path="res://scenes/bosses/gary/wave.gdshader" id="3_band"]
+
+[sub_resource type="ConcavePolygonShape2D" id="ring"]
+resource_local_to_scene = true
+
+[sub_resource type="ShaderMaterial" id="band"]
+resource_local_to_scene = true
+shader = ExtResource("3_band")
+
+[node name="GasWave" type="Area2D" groups=["ground_hazard", "gary_hazard"]]
+z_index = -6
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_script")
+bits = ExtResource("2_bits")
+gap_deg = 54.0
+edge_color = Color(0.094, 0.078, 0.145, 1)
+body_color = Color(0.388, 0.78, 0.302, 1)
+crest_color = Color(0.996, 0.906, 0.38, 1)
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("ring")
+
+[node name="Band" type="Polygon2D" parent="."]
+show_behind_parent = true
+material = SubResource("band")

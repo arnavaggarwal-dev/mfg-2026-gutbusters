@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/static_wall.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/game_overlord/static.png" id="2_static"]
+[ext_resource type="Texture2D" path="res://assets/sprites/game_overlord/static_edge.png" id="3_edge"]
+
+[sub_resource type="RectangleShape2D" id="wall"]
+resource_local_to_scene = true
+size = Vector2(16, 16)
+
+[node name="StaticWall" type="Area2D"]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_script")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("wall")
+
+[node name="Snow" type="Sprite2D" parent="."]
+texture_repeat = 2
+texture = ExtResource("2_static")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Edge" type="Sprite2D" parent="."]
+texture_repeat = 2
+texture = ExtResource("3_edge")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 2)
+
+[node name="Frames" type="Timer" parent="."]
+wait_time = 0.1667
+autostart = true
+
+[connection signal="timeout" from="Frames" to="." method="_on_frames_timeout"]

@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/lob.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/bandit_lob.gd" id="2_script"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/one_armed_bandit/projectiles.tres" id="3_frames"]
+[ext_resource type="Shader" path="res://shaders/rig.gdshader" id="5_rig"]
+[ext_resource type="Texture2D" path="res://assets/sprites/one_armed_bandit/roll_shadow.png" id="4_shadow"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/one_armed_bandit/roll.tscn" id="6_home"]
+
+[sub_resource type="ShaderMaterial" id="clean"]
+shader = ExtResource("5_rig")
+shader_parameter/flash = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="CapsuleShape2D" id="roll_hit"]
+radius = 3.0
+height = 16.0
+
+[node name="RollLob" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+squash = true
+home = ExtResource("6_home")
+
+[node name="Shadow" parent="."]
+texture_filter = 2
+material = SubResource("clean")
+modulate = Color(0.094, 0.078, 0.145, 0.6)
+scale = Vector2(1, 1)
+texture = ExtResource("4_shadow")
+hframes = 8
+
+[node name="Grab" type="Marker2D" parent="Shadow" groups=["toot_target"]]
+
+[node name="Puddle" parent="."]
+self_modulate = Color(1, 1, 1, 0)
+
+[node name="Sprite" parent="."]
+texture_filter = 2
+material = SubResource("clean")
+sprite_frames = ExtResource("3_frames")
+animation = &"roll"
+
+[node name="Splash" parent="."]
+modulate = Color(0.996, 0.682, 0.204, 1)
+
+[node name="Shape" parent="Hit"]
+shape = SubResource("roll_hit")

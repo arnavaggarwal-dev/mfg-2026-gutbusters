@@ -1,0 +1,138 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dung_roller.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/dung_fu/ball.png" id="2_ball"]
+[ext_resource type="Texture2D" path="res://assets/sprites/dung_fu/ball_half.png" id="3_half"]
+[ext_resource type="Texture2D" path="res://assets/sprites/shadow.png" id="4_shadow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/dung_fu/spray.png" id="5_spray"]
+[ext_resource type="Shader" path="res://shaders/rig.gdshader" id="6_rig"]
+
+[sub_resource type="ShaderMaterial" id="clean"]
+shader = ExtResource("6_rig")
+shader_parameter/flash = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="CanvasItemMaterial" id="spray_anim"]
+particles_animation = true
+particles_anim_h_frames = 3
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="spray_ramp"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.8, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="wake_ramp"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.25, 0.5, 0.75)
+colors = PackedColorArray(0.243, 0.153, 0.192, 1, 0.243, 0.153, 0.192, 1, 0.243, 0.153, 0.192, 0.5, 0.243, 0.153, 0.192, 0)
+
+[sub_resource type="Animation" id="r_bank"]
+resource_name = "bank"
+length = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:jolt")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="Animation" id="r_smack"]
+resource_name = "smack"
+length = 0.067
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:jolt")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [2.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="roller_lib"]
+_data = {
+&"bank": SubResource("r_bank"),
+&"smack": SubResource("r_smack")
+}
+
+[sub_resource type="CircleShape2D" id="hit"]
+resource_local_to_scene = true
+radius = 9.0
+
+[node name="Roller" type="Node2D" groups=["toot_target"]]
+z_index = -4
+script = ExtResource("1_script")
+whole = ExtResource("2_ball")
+half_tex = ExtResource("3_half")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(0, 9)
+modulate = Color(0.094, 0.078, 0.145, 0.5)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_shadow")
+
+[node name="Spray" type="CPUParticles2D" parent="."]
+z_index = -1
+position = Vector2(0, 8)
+material = SubResource("spray_anim")
+emitting = false
+amount = 10
+lifetime = 0.3
+texture = ExtResource("5_spray")
+emission_shape = 3
+emission_rect_extents = Vector2(6, 1)
+direction = Vector2(-1, -0.4)
+spread = 35.0
+gravity = Vector2(0, 60)
+initial_velocity_min = 25.0
+initial_velocity_max = 50.0
+anim_offset_max = 1.0
+color_ramp = SubResource("spray_ramp")
+
+[node name="Wake" type="CPUParticles2D" parent="."]
+z_index = -1
+position = Vector2(0, 6)
+emitting = false
+amount = 8
+lifetime = 0.25
+emission_shape = 3
+emission_rect_extents = Vector2(4, 0.5)
+direction = Vector2(-1, 0)
+spread = 12.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 40.0
+initial_velocity_max = 70.0
+scale_amount_min = 2.0
+scale_amount_max = 2.0
+color_ramp = SubResource("wake_ramp")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture_filter = 2
+material = SubResource("clean")
+texture = ExtResource("2_ball")
+hframes = 8
+
+[node name="Hit" type="Area2D" parent="." groups=["ground_hazard"]]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Hit"]
+shape = SubResource("hit")
+disabled = true
+
+[node name="Anim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("roller_lib")
+}

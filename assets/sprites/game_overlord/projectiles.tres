@@ -1,0 +1,523 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/game_overlord/block_bit.png" id="1_block_bit"]
+[ext_resource type="Texture2D" path="res://assets/sprites/game_overlord/bolt.png" id="2_bolt"]
+[ext_resource type="Texture2D" path="res://assets/sprites/game_overlord/bomb.png" id="3_bomb"]
+[ext_resource type="Texture2D" path="res://assets/sprites/game_overlord/crumb.png" id="4_crumb"]
+[ext_resource type="Texture2D" path="res://assets/sprites/game_overlord/crust.png" id="5_crust"]
+[ext_resource type="Texture2D" path="res://assets/sprites/game_overlord/orb.png" id="6_orb"]
+[ext_resource type="Texture2D" path="res://assets/sprites/game_overlord/orb_bit.png" id="7_orb_bit"]
+[ext_resource type="Texture2D" path="res://assets/sprites/game_overlord/pixel.png" id="8_pixel"]
+[ext_resource type="Texture2D" path="res://assets/sprites/game_overlord/snow.png" id="9_snow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/game_overlord/sweep.png" id="10_sweep"]
+[ext_resource type="Texture2D" path="res://assets/sprites/game_overlord/token.png" id="11_token"]
+
+[sub_resource type="AtlasTexture" id="pixel_0"]
+atlas = ExtResource("8_pixel")
+region = Rect2(0, 0, 5, 5)
+
+[sub_resource type="AtlasTexture" id="pixel_1"]
+atlas = ExtResource("8_pixel")
+region = Rect2(5, 0, 5, 5)
+
+[sub_resource type="AtlasTexture" id="pixel_2"]
+atlas = ExtResource("8_pixel")
+region = Rect2(10, 0, 5, 5)
+
+[sub_resource type="AtlasTexture" id="crumb_0"]
+atlas = ExtResource("4_crumb")
+region = Rect2(0, 0, 7, 7)
+
+[sub_resource type="AtlasTexture" id="crumb_3"]
+atlas = ExtResource("4_crumb")
+region = Rect2(21, 0, 7, 7)
+
+[sub_resource type="AtlasTexture" id="token_0"]
+atlas = ExtResource("11_token")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="token_1"]
+atlas = ExtResource("11_token")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="token_2"]
+atlas = ExtResource("11_token")
+region = Rect2(16, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="token_3"]
+atlas = ExtResource("11_token")
+region = Rect2(24, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="token_7"]
+atlas = ExtResource("11_token")
+region = Rect2(56, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="crust_0"]
+atlas = ExtResource("5_crust")
+region = Rect2(0, 0, 12, 8)
+
+[sub_resource type="AtlasTexture" id="crust_1"]
+atlas = ExtResource("5_crust")
+region = Rect2(12, 0, 12, 8)
+
+[sub_resource type="AtlasTexture" id="crust_2"]
+atlas = ExtResource("5_crust")
+region = Rect2(24, 0, 12, 8)
+
+[sub_resource type="AtlasTexture" id="crust_3"]
+atlas = ExtResource("5_crust")
+region = Rect2(36, 0, 12, 8)
+
+[sub_resource type="AtlasTexture" id="crust_5"]
+atlas = ExtResource("5_crust")
+region = Rect2(60, 0, 12, 8)
+
+[sub_resource type="AtlasTexture" id="sweep_0"]
+atlas = ExtResource("10_sweep")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="sweep_1"]
+atlas = ExtResource("10_sweep")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="sweep_2"]
+atlas = ExtResource("10_sweep")
+region = Rect2(16, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="orb_0"]
+atlas = ExtResource("6_orb")
+region = Rect2(0, 0, 14, 14)
+
+[sub_resource type="AtlasTexture" id="orb_1"]
+atlas = ExtResource("6_orb")
+region = Rect2(14, 0, 14, 14)
+
+[sub_resource type="AtlasTexture" id="orb_2"]
+atlas = ExtResource("6_orb")
+region = Rect2(28, 0, 14, 14)
+
+[sub_resource type="AtlasTexture" id="orb_3"]
+atlas = ExtResource("6_orb")
+region = Rect2(42, 0, 14, 14)
+
+[sub_resource type="AtlasTexture" id="orb_4"]
+atlas = ExtResource("6_orb")
+region = Rect2(56, 0, 14, 14)
+
+[sub_resource type="AtlasTexture" id="orb_bit_0"]
+atlas = ExtResource("7_orb_bit")
+region = Rect2(0, 0, 6, 6)
+
+[sub_resource type="AtlasTexture" id="orb_bit_1"]
+atlas = ExtResource("7_orb_bit")
+region = Rect2(6, 0, 6, 6)
+
+[sub_resource type="AtlasTexture" id="orb_bit_2"]
+atlas = ExtResource("7_orb_bit")
+region = Rect2(12, 0, 6, 6)
+
+[sub_resource type="AtlasTexture" id="block_bit_0"]
+atlas = ExtResource("1_block_bit")
+region = Rect2(0, 0, 6, 6)
+
+[sub_resource type="AtlasTexture" id="block_bit_1"]
+atlas = ExtResource("1_block_bit")
+region = Rect2(6, 0, 6, 6)
+
+[sub_resource type="AtlasTexture" id="block_bit_2"]
+atlas = ExtResource("1_block_bit")
+region = Rect2(12, 0, 6, 6)
+
+[sub_resource type="AtlasTexture" id="block_bit_3"]
+atlas = ExtResource("1_block_bit")
+region = Rect2(18, 0, 6, 6)
+
+[sub_resource type="AtlasTexture" id="block_bit_4"]
+atlas = ExtResource("1_block_bit")
+region = Rect2(24, 0, 6, 6)
+
+[sub_resource type="AtlasTexture" id="bolt_0"]
+atlas = ExtResource("2_bolt")
+region = Rect2(0, 0, 10, 4)
+
+[sub_resource type="AtlasTexture" id="bolt_1"]
+atlas = ExtResource("2_bolt")
+region = Rect2(10, 0, 10, 4)
+
+[sub_resource type="AtlasTexture" id="bolt_2"]
+atlas = ExtResource("2_bolt")
+region = Rect2(20, 0, 10, 4)
+
+[sub_resource type="AtlasTexture" id="bomb_0"]
+atlas = ExtResource("3_bomb")
+region = Rect2(0, 0, 10, 10)
+
+[sub_resource type="AtlasTexture" id="bomb_1"]
+atlas = ExtResource("3_bomb")
+region = Rect2(10, 0, 10, 10)
+
+[sub_resource type="AtlasTexture" id="bomb_8"]
+atlas = ExtResource("3_bomb")
+region = Rect2(80, 0, 10, 10)
+
+[sub_resource type="AtlasTexture" id="snow_0"]
+atlas = ExtResource("9_snow")
+region = Rect2(0, 0, 4, 4)
+
+[sub_resource type="AtlasTexture" id="snow_1"]
+atlas = ExtResource("9_snow")
+region = Rect2(4, 0, 4, 4)
+
+[sub_resource type="AtlasTexture" id="snow_2"]
+atlas = ExtResource("9_snow")
+region = Rect2(8, 0, 4, 4)
+
+[sub_resource type="AtlasTexture" id="snow_3"]
+atlas = ExtResource("9_snow")
+region = Rect2(12, 0, 4, 4)
+
+[sub_resource type="AtlasTexture" id="crumb_1"]
+atlas = ExtResource("4_crumb")
+region = Rect2(7, 0, 7, 7)
+
+[sub_resource type="AtlasTexture" id="crumb_2"]
+atlas = ExtResource("4_crumb")
+region = Rect2(14, 0, 7, 7)
+
+[sub_resource type="AtlasTexture" id="token_4"]
+atlas = ExtResource("11_token")
+region = Rect2(32, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="token_5"]
+atlas = ExtResource("11_token")
+region = Rect2(40, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="token_6"]
+atlas = ExtResource("11_token")
+region = Rect2(48, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="crust_4"]
+atlas = ExtResource("5_crust")
+region = Rect2(48, 0, 12, 8)
+
+[sub_resource type="AtlasTexture" id="bomb_2"]
+atlas = ExtResource("3_bomb")
+region = Rect2(20, 0, 10, 10)
+
+[sub_resource type="AtlasTexture" id="bomb_3"]
+atlas = ExtResource("3_bomb")
+region = Rect2(30, 0, 10, 10)
+
+[sub_resource type="AtlasTexture" id="bomb_4"]
+atlas = ExtResource("3_bomb")
+region = Rect2(40, 0, 10, 10)
+
+[sub_resource type="AtlasTexture" id="bomb_5"]
+atlas = ExtResource("3_bomb")
+region = Rect2(50, 0, 10, 10)
+
+[sub_resource type="AtlasTexture" id="bomb_6"]
+atlas = ExtResource("3_bomb")
+region = Rect2(60, 0, 10, 10)
+
+[sub_resource type="AtlasTexture" id="bomb_7"]
+atlas = ExtResource("3_bomb")
+region = Rect2(70, 0, 10, 10)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("pixel_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("pixel_1")
+}],
+"loop": true,
+"name": &"pixel",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("pixel_2")
+}],
+"loop": false,
+"name": &"pixel_flash",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("crumb_0")
+}],
+"loop": true,
+"name": &"crumb",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("crumb_3")
+}],
+"loop": false,
+"name": &"crumb_flash",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("token_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("token_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("token_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("token_3")
+}],
+"loop": true,
+"name": &"token",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("token_7")
+}],
+"loop": false,
+"name": &"token_flash",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("crust_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("crust_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("crust_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("crust_3")
+}],
+"loop": true,
+"name": &"crust",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("crust_5")
+}],
+"loop": false,
+"name": &"crust_flash",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("sweep_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("sweep_1")
+}],
+"loop": true,
+"name": &"sweep",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("sweep_2")
+}],
+"loop": false,
+"name": &"sweep_flash",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("orb_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("orb_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("orb_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("orb_3")
+}],
+"loop": true,
+"name": &"orb",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("orb_4")
+}],
+"loop": false,
+"name": &"orb_flash",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("orb_bit_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("orb_bit_1")
+}],
+"loop": true,
+"name": &"orb_bit",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("orb_bit_2")
+}],
+"loop": false,
+"name": &"orb_bit_flash",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("block_bit_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("block_bit_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("block_bit_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("block_bit_3")
+}],
+"loop": true,
+"name": &"block_bit",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("block_bit_4")
+}],
+"loop": false,
+"name": &"block_bit_flash",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("bolt_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("bolt_1")
+}],
+"loop": true,
+"name": &"bolt",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("bolt_2")
+}],
+"loop": false,
+"name": &"bolt_flash",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("bomb_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("bomb_1")
+}],
+"loop": true,
+"name": &"bomb",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("bomb_8")
+}],
+"loop": false,
+"name": &"bomb_flash",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("snow_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("snow_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("snow_2")
+}],
+"loop": true,
+"name": &"snow",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("snow_3")
+}],
+"loop": false,
+"name": &"snow_flash",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("crumb_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("crumb_2")
+}],
+"loop": false,
+"name": &"crumb_swell",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("token_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("token_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("token_6")
+}],
+"loop": false,
+"name": &"token_flat",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("crust_4")
+}],
+"loop": false,
+"name": &"crust_flat",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("bomb_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("bomb_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("bomb_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("bomb_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("bomb_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("bomb_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("bomb_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("bomb_7")
+}],
+"loop": false,
+"name": &"bomb_fuse",
+"speed": 10.0
+}]

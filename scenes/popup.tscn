@@ -1,0 +1,219 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fx/popup.gd" id="1_script"]
+
+[sub_resource type="Animation" id="pop"]
+resource_name = "pop"
+length = 0.75
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.033, 0.067, 0.1, 0.133, 0.2, 0.3, 0.4, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(0, -5), Vector2(0, -9), Vector2(0, -11), Vector2(0, -10), Vector2(0, -9), Vector2(0, -10), Vector2(0, -11), Vector2(0, -12), Vector2(0, -13)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pivot:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.62, 0.66, 0.69, 0.72),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.75),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Pivot/Label:self_modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.067),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Color(4, 4, 4, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="retally"]
+resource_name = "retally"
+length = 0.75
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033, 0.067, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, -13), Vector2(0, -12), Vector2(0, -11), Vector2(0, -10), Vector2(0, -11), Vector2(0, -12), Vector2(0, -13)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.62, 0.66, 0.69),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.75),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pivot/Label:self_modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.067),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Color(4, 4, 4, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="out"]
+resource_name = "out"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033, 0.066),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="lib"]
+_data = {
+&"out": SubResource("out"),
+&"pop": SubResource("pop"),
+&"retally": SubResource("retally")
+}
+
+[node name="Popup" type="Node2D"]
+z_index = -1
+script = ExtResource("1_script")
+
+[node name="Pivot" type="Node2D" parent="."]
+
+[node name="Outline" type="Node2D" parent="Pivot"]
+
+[node name="Left" type="Label" parent="Pivot/Outline"]
+offset_left = -161.0
+offset_top = -4.0
+offset_right = 159.0
+offset_bottom = 4.0
+theme_override_colors/font_color = Color(0.094, 0.078, 0.145, 1)
+text = "PFFT"
+horizontal_alignment = 1
+
+[node name="Right" type="Label" parent="Pivot/Outline"]
+offset_left = -159.0
+offset_top = -4.0
+offset_right = 161.0
+offset_bottom = 4.0
+theme_override_colors/font_color = Color(0.094, 0.078, 0.145, 1)
+text = "PFFT"
+horizontal_alignment = 1
+
+[node name="Up" type="Label" parent="Pivot/Outline"]
+offset_left = -160.0
+offset_top = -5.0
+offset_right = 160.0
+offset_bottom = 3.0
+theme_override_colors/font_color = Color(0.094, 0.078, 0.145, 1)
+text = "PFFT"
+horizontal_alignment = 1
+
+[node name="Down" type="Label" parent="Pivot/Outline"]
+offset_left = -160.0
+offset_top = -3.0
+offset_right = 160.0
+offset_bottom = 5.0
+theme_override_colors/font_color = Color(0.094, 0.078, 0.145, 1)
+text = "PFFT"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="Pivot"]
+offset_left = -160.0
+offset_top = -4.0
+offset_right = 160.0
+offset_bottom = 4.0
+text = "PFFT"
+horizontal_alignment = 1
+
+[node name="Anim" type="AnimationPlayer" parent="."]
+callback_mode_process = 2
+libraries = {
+&"": SubResource("lib")
+}
+autoplay = &"pop"

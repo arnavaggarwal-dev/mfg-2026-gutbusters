@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/bullet.tscn" id="1_base"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/game_overlord/projectiles.tres" id="2_frames"]
+
+[sub_resource type="CircleShape2D" id="orb_bit_shape"]
+radius = 2.5
+
+[node name="OrbBit" instance=ExtResource("1_base")]
+z_index = 7
+kind = &"orb_bit"
+damage = 9.0
+fx_theme = &"dust"
+fx_tint = Color(0.71, 0.314, 0.533, 1)
+
+[node name="Sprite" parent="."]
+sprite_frames = ExtResource("2_frames")
+animation = &"orb_bit"
+
+[node name="Shape" parent="."]
+shape = SubResource("orb_bit_shape")

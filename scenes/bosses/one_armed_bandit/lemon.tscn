@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/bullet.tscn" id="1_base"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/one_armed_bandit/projectiles.tres" id="2_frames"]
+
+[sub_resource type="CircleShape2D" id="lemon_shape"]
+radius = 3.0
+
+[node name="Lemon" instance=ExtResource("1_base")]
+z_index = 9
+kind = &"lemon"
+damage = 9.0
+face_velocity = true
+fx_theme = &"wet"
+fx_tint = Color(0.996, 0.906, 0.38, 1)
+born_in = &"wet"
+
+[node name="Sprite" parent="."]
+sprite_frames = ExtResource("2_frames")
+animation = &"lemon"
+
+[node name="Shape" parent="."]
+shape = SubResource("lemon_shape")

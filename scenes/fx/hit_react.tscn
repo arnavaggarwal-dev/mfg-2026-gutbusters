@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fx/hit_react.gd" id="1_script"]
+
+[node name="HitReact" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="StopGap" type="Timer" parent="."]
+wait_time = 0.09
+one_shot = true
+ignore_time_scale = true
+
+[node name="ImpactGap" type="Timer" parent="."]
+wait_time = 0.3
+one_shot = true
+ignore_time_scale = true

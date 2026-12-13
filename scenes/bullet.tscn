@@ -1,0 +1,164 @@
+[gd_scene format=3 uid="uid://dxn5vyj6f03ou"]
+
+[ext_resource type="Script" uid="uid://cjtcxbxqe4h5j" path="res://scripts/bullet.gd" id="1_script"]
+[ext_resource type="SpriteFrames" uid="uid://b4pkh3nvj04bt" path="res://assets/bullet_frames.tres" id="2_frames"]
+[ext_resource type="Texture2D" uid="uid://bom5oupxpsic8" path="res://assets/sprites/shadow_small.png" id="3_shadow"]
+
+[sub_resource type="CircleShape2D" id="shape"]
+radius = 3.0
+
+[sub_resource type="Gradient" id="trail_ramp"]
+colors = PackedColorArray(0.388, 0.78, 0.302, 1, 0.149, 0.361, 0.259, 0)
+
+[sub_resource type="Animation" id="bounce"]
+resource_name = "bounce"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1.5, 0.75), Vector2(1.25, 1), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="dust"]
+resource_name = "dust"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033, 0.067, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1, 1), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="fire"]
+resource_name = "fire"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Color(2, 2, 2, 1), Color(1.5, 1.5, 1.5, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="wet"]
+resource_name = "wet"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033, 0.067, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1, 1), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="birth_lib"]
+_data = {
+&"bounce": SubResource("bounce"),
+&"dust": SubResource("dust"),
+&"fire": SubResource("fire"),
+&"wet": SubResource("wet")
+}
+
+[node name="Bullet" type="Area2D" unique_id=1030418045]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_script")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=79587779]
+visible = false
+show_behind_parent = true
+position = Vector2(0, 2)
+texture = ExtResource("3_shadow")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=84567139]
+sprite_frames = ExtResource("2_frames")
+animation = &"ember"
+
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=53222718]
+shape = SubResource("shape")
+
+[node name="Trail" type="CPUParticles2D" parent="." unique_id=1681207530]
+show_behind_parent = true
+emitting = false
+lifetime = 0.2
+gravity = Vector2(0, 0)
+scale_amount_min = 2.0
+scale_amount_max = 2.0
+color_ramp = SubResource("trail_ramp")
+
+[node name="OnScreen" type="VisibleOnScreenNotifier2D" parent="." unique_id=1722129518]
+visible = false
+rect = Rect2(-6, -6, 12, 12)
+
+[node name="Life" type="Timer" parent="." unique_id=13623031]
+wait_time = 9.0
+one_shot = true
+autostart = true
+
+[node name="Birth" type="AnimationPlayer" parent="." unique_id=1833301494]
+libraries/ = SubResource("birth_lib")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="screen_exited" from="OnScreen" to="." method="_on_screen_exited"]
+[connection signal="timeout" from="Life" to="." method="queue_free"]
+[connection signal="timeout" from="Life" to="." method="_on_life_timeout"]

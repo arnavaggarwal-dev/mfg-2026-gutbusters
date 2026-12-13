@@ -1,0 +1,247 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://b4pkh3nvj04bt"]
+
+[ext_resource type="Texture2D" uid="uid://dwg2ea3g2y6wy" path="res://assets/sprites/bullets.png" id="b1"]
+[ext_resource type="Texture2D" uid="uid://bc7so1kmt34l3" path="res://assets/sprites/bullets2.png" id="b2"]
+[ext_resource type="Texture2D" uid="uid://cics3ny14y1wa" path="res://assets/sprites/sock_bubble.png" id="bu"]
+[ext_resource type="Texture2D" uid="uid://c4hblkjtb7b4y" path="res://assets/sprites/flame.png" id="fl"]
+[ext_resource type="Texture2D" uid="uid://doanr3ywdxn44" path="res://assets/sprites/chef_meatball.png" id="mb"]
+[ext_resource type="Texture2D" uid="uid://dlo4n1j141gdk" path="res://assets/sprites/chef_pizza.png" id="pz"]
+[ext_resource type="Texture2D" uid="uid://i02og01eo2gc" path="res://assets/sprites/flush_tp.png" id="tp"]
+
+[sub_resource type="AtlasTexture" id="bubble0"]
+atlas = ExtResource("bu")
+region = Rect2(0, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="bubble1"]
+atlas = ExtResource("bu")
+region = Rect2(12, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="drop0"]
+atlas = ExtResource("b2")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="drop1"]
+atlas = ExtResource("b2")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="ember0"]
+atlas = ExtResource("b1")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="ember1"]
+atlas = ExtResource("b1")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="flame0"]
+atlas = ExtResource("fl")
+region = Rect2(0, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="flame1"]
+atlas = ExtResource("fl")
+region = Rect2(12, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="flame2"]
+atlas = ExtResource("fl")
+region = Rect2(24, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="lint4"]
+atlas = ExtResource("b2")
+region = Rect2(32, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="lint5"]
+atlas = ExtResource("b2")
+region = Rect2(40, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="meatball0"]
+atlas = ExtResource("mb")
+region = Rect2(0, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="meatball1"]
+atlas = ExtResource("mb")
+region = Rect2(12, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="noodle6"]
+atlas = ExtResource("b2")
+region = Rect2(48, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="noodle7"]
+atlas = ExtResource("b2")
+region = Rect2(56, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="pellet4"]
+atlas = ExtResource("b1")
+region = Rect2(32, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="pellet5"]
+atlas = ExtResource("b1")
+region = Rect2(40, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="pizza0"]
+atlas = ExtResource("pz")
+region = Rect2(0, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="pizza1"]
+atlas = ExtResource("pz")
+region = Rect2(12, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="sauce2"]
+atlas = ExtResource("b2")
+region = Rect2(16, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="sauce3"]
+atlas = ExtResource("b2")
+region = Rect2(24, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="snot2"]
+atlas = ExtResource("b1")
+region = Rect2(16, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="snot3"]
+atlas = ExtResource("b1")
+region = Rect2(24, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="tp0"]
+atlas = ExtResource("tp")
+region = Rect2(0, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="tp1"]
+atlas = ExtResource("tp")
+region = Rect2(12, 0, 12, 12)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("bubble0")
+}, {
+"duration": 1.0,
+"texture": SubResource("bubble1")
+}],
+"loop": 1,
+"name": &"bubble",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("drop0")
+}, {
+"duration": 1.0,
+"texture": SubResource("drop1")
+}],
+"loop": 1,
+"name": &"drop",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("ember0")
+}, {
+"duration": 1.0,
+"texture": SubResource("ember1")
+}],
+"loop": 1,
+"name": &"ember",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("flame0")
+}, {
+"duration": 1.0,
+"texture": SubResource("flame1")
+}, {
+"duration": 1.0,
+"texture": SubResource("flame2")
+}],
+"loop": 1,
+"name": &"flame",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("lint4")
+}, {
+"duration": 1.0,
+"texture": SubResource("lint5")
+}],
+"loop": 1,
+"name": &"lint",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("meatball0")
+}, {
+"duration": 1.0,
+"texture": SubResource("meatball1")
+}],
+"loop": 1,
+"name": &"meatball",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("noodle6")
+}, {
+"duration": 1.0,
+"texture": SubResource("noodle7")
+}],
+"loop": 1,
+"name": &"noodle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("pellet4")
+}, {
+"duration": 1.0,
+"texture": SubResource("pellet5")
+}],
+"loop": 1,
+"name": &"pellet",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("pizza0")
+}, {
+"duration": 1.0,
+"texture": SubResource("pizza1")
+}],
+"loop": 1,
+"name": &"pizza",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("sauce2")
+}, {
+"duration": 1.0,
+"texture": SubResource("sauce3")
+}],
+"loop": 1,
+"name": &"sauce",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("snot2")
+}, {
+"duration": 1.0,
+"texture": SubResource("snot3")
+}],
+"loop": 1,
+"name": &"snot",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("tp0")
+}, {
+"duration": 1.0,
+"texture": SubResource("tp1")
+}],
+"loop": 1,
+"name": &"tp",
+"speed": 10.0
+}]

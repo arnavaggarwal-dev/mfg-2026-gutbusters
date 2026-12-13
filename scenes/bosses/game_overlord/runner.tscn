@@ -1,0 +1,192 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/pixel_sprite.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/overlord_held.gd" id="9_held"]
+[ext_resource type="Texture2D" path="res://assets/sprites/game_overlord/poof.png" id="2_poof"]
+[ext_resource type="Shader" path="res://shaders/rig.gdshader" id="3_rig"]
+[ext_resource type="Texture2D" path="res://assets/sprites/game_overlord/runner.png" id="4_art"]
+[ext_resource type="Texture2D" path="res://assets/sprites/game_overlord/runner_pupil.png" id="5_pupil"]
+[ext_resource type="Texture2D" path="res://assets/sprites/shadow.png" id="7_shadow"]
+
+[sub_resource type="ShaderMaterial" id="clean"]
+shader = ExtResource("3_rig")
+shader_parameter/flash = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="CircleShape2D" id="hit"]
+radius = 4.0
+
+[sub_resource type="Animation" id="k_run_side"]
+resource_name = "run_side"
+length = 0.333
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Art:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083, 0.167, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="k_run_up"]
+resource_name = "run_up"
+length = 0.333
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Art:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083, 0.167, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [4, 5, 6, 7]
+}
+
+[sub_resource type="Animation" id="k_run_down"]
+resource_name = "run_down"
+length = 0.333
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Art:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083, 0.167, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [8, 9, 10, 11]
+}
+
+[sub_resource type="Animation" id="k_swell"]
+resource_name = "swell"
+length = 0.667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Art:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.417),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [12, 13, 14]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Art:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.417, 0.5, 0.583),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(1, 0), Vector2(-1, 0)]
+}
+
+[sub_resource type="Animation" id="k_poof"]
+resource_name = "poof"
+length = 0.333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Poof:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Poof:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.083, 0.167, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Art:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="kit_lib"]
+_data = {
+&"poof": SubResource("k_poof"),
+&"run_down": SubResource("k_run_down"),
+&"run_side": SubResource("k_run_side"),
+&"run_up": SubResource("k_run_up"),
+&"swell": SubResource("k_swell")
+}
+
+[node name="Runner" type="Node2D"]
+script = ExtResource("1_script")
+mode = &"runner"
+texture_filter = 2
+
+[node name="Shadow" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0.6)
+scale = Vector2(0.25, 0.5)
+texture = ExtResource("7_shadow")
+
+[node name="Art" type="Sprite2D" parent="."]
+material = SubResource("clean")
+texture = ExtResource("4_art")
+hframes = 16
+offset = Vector2(0, -6)
+
+[node name="Pupil" type="Sprite2D" parent="Art"]
+texture = ExtResource("5_pupil")
+centered = false
+
+[node name="Poof" type="Sprite2D" parent="."]
+visible = false
+z_index = 6
+texture = ExtResource("2_poof")
+hframes = 4
+
+[node name="Hit" type="Area2D" parent="." groups=["ground_hazard"]]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Hit"]
+position = Vector2(0, -4)
+shape = SubResource("hit")
+
+[node name="Anim" type="AnimationPlayer" parent="."]
+callback_mode_process = 2
+libraries = {
+&"": SubResource("kit_lib")
+}
+
+[node name="Held" type="Node" parent="."]
+script = ExtResource("9_held")
+targets = Array[NodePath]([NodePath("../Art"), NodePath("../Shadow"), NodePath("../Hit")])
+players = Array[NodePath]([NodePath("../Anim")])

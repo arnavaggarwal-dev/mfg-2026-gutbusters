@@ -1,0 +1,236 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/major_breakout/bead.png" id="1_bead"]
+[ext_resource type="Texture2D" path="res://assets/sprites/major_breakout/blackhead.png" id="2_blackhead"]
+[ext_resource type="Texture2D" path="res://assets/sprites/major_breakout/blob.png" id="3_blob"]
+[ext_resource type="Texture2D" path="res://assets/sprites/major_breakout/geyser.png" id="4_geyser"]
+[ext_resource type="Texture2D" path="res://assets/sprites/major_breakout/pus.png" id="5_pus"]
+[ext_resource type="Texture2D" path="res://assets/sprites/major_breakout/soldier.png" id="6_soldier"]
+[ext_resource type="Texture2D" path="res://assets/sprites/major_breakout/squirt.png" id="7_squirt"]
+
+[sub_resource type="AtlasTexture" id="bead_0"]
+atlas = ExtResource("1_bead")
+region = Rect2(0, 0, 6, 6)
+
+[sub_resource type="AtlasTexture" id="bead_1"]
+atlas = ExtResource("1_bead")
+region = Rect2(6, 0, 6, 6)
+
+[sub_resource type="AtlasTexture" id="pus_0"]
+atlas = ExtResource("5_pus")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="pus_1"]
+atlas = ExtResource("5_pus")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="soldier_2"]
+atlas = ExtResource("6_soldier")
+region = Rect2(20, 0, 10, 12)
+
+[sub_resource type="AtlasTexture" id="soldier_0"]
+atlas = ExtResource("6_soldier")
+region = Rect2(0, 0, 10, 12)
+
+[sub_resource type="AtlasTexture" id="soldier_1"]
+atlas = ExtResource("6_soldier")
+region = Rect2(10, 0, 10, 12)
+
+[sub_resource type="AtlasTexture" id="soldier_3"]
+atlas = ExtResource("6_soldier")
+region = Rect2(30, 0, 10, 12)
+
+[sub_resource type="AtlasTexture" id="soldier_4"]
+atlas = ExtResource("6_soldier")
+region = Rect2(40, 0, 10, 12)
+
+[sub_resource type="AtlasTexture" id="soldier_5"]
+atlas = ExtResource("6_soldier")
+region = Rect2(50, 0, 10, 12)
+
+[sub_resource type="AtlasTexture" id="blackhead_0"]
+atlas = ExtResource("2_blackhead")
+region = Rect2(0, 0, 7, 7)
+
+[sub_resource type="AtlasTexture" id="blackhead_1"]
+atlas = ExtResource("2_blackhead")
+region = Rect2(7, 0, 7, 7)
+
+[sub_resource type="AtlasTexture" id="blackhead_2"]
+atlas = ExtResource("2_blackhead")
+region = Rect2(14, 0, 7, 7)
+
+[sub_resource type="AtlasTexture" id="blackhead_3"]
+atlas = ExtResource("2_blackhead")
+region = Rect2(21, 0, 7, 7)
+
+[sub_resource type="AtlasTexture" id="blob_0"]
+atlas = ExtResource("3_blob")
+region = Rect2(0, 0, 14, 12)
+
+[sub_resource type="AtlasTexture" id="blob_1"]
+atlas = ExtResource("3_blob")
+region = Rect2(14, 0, 14, 12)
+
+[sub_resource type="AtlasTexture" id="blob_2"]
+atlas = ExtResource("3_blob")
+region = Rect2(28, 0, 14, 12)
+
+[sub_resource type="AtlasTexture" id="blob_3"]
+atlas = ExtResource("3_blob")
+region = Rect2(42, 0, 14, 12)
+
+[sub_resource type="AtlasTexture" id="squirt_0"]
+atlas = ExtResource("7_squirt")
+region = Rect2(0, 0, 12, 6)
+
+[sub_resource type="AtlasTexture" id="squirt_1"]
+atlas = ExtResource("7_squirt")
+region = Rect2(12, 0, 12, 6)
+
+[sub_resource type="AtlasTexture" id="geyser_0"]
+atlas = ExtResource("4_geyser")
+region = Rect2(0, 0, 20, 10)
+
+[sub_resource type="AtlasTexture" id="geyser_1"]
+atlas = ExtResource("4_geyser")
+region = Rect2(20, 0, 20, 10)
+
+[sub_resource type="AtlasTexture" id="geyser_2"]
+atlas = ExtResource("4_geyser")
+region = Rect2(40, 0, 20, 10)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("bead_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("bead_1")
+}],
+"loop": true,
+"name": &"bead",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("pus_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("pus_1")
+}],
+"loop": true,
+"name": &"pus",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("soldier_2")
+}],
+"loop": true,
+"name": &"soldier",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("soldier_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("soldier_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("soldier_2")
+}],
+"loop": false,
+"name": &"soldier_rise",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("soldier_3")
+}],
+"loop": true,
+"name": &"soldier_step",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("soldier_4")
+}],
+"loop": true,
+"name": &"soldier_salute",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("soldier_5")
+}],
+"loop": false,
+"name": &"soldier_squish",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("blackhead_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("blackhead_1")
+}],
+"loop": true,
+"name": &"blackhead",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("blackhead_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("blackhead_3")
+}],
+"loop": false,
+"name": &"whitehead",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("blob_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("blob_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("blob_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("blob_3")
+}],
+"loop": true,
+"name": &"blob",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("squirt_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("squirt_1")
+}],
+"loop": true,
+"name": &"squirt",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("geyser_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("geyser_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("geyser_2")
+}],
+"loop": true,
+"name": &"geyser",
+"speed": 12.0
+}]

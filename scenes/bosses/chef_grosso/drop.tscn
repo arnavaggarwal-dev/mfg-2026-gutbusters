@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/bullet.tscn" id="1_base"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/chef_grosso/projectiles.tres" id="2_frames"]
+
+[sub_resource type="CircleShape2D" id="drop_shape"]
+radius = 2.0
+
+[node name="Drop" instance=ExtResource("1_base")]
+kind = &"drop"
+damage = 7.0
+face_velocity = true
+fx_tint = Color(0.894, 0.231, 0.267, 1)
+
+[node name="Sprite" parent="."]
+sprite_frames = ExtResource("2_frames")
+animation = &"drop"
+
+[node name="Shape" parent="."]
+shape = SubResource("drop_shape")

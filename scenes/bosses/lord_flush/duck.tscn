@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/bullet.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lord_flush/duck.png" id="2_sheet"]
+
+[sub_resource type="AtlasTexture" id="frames_0"]
+atlas = ExtResource("2_sheet")
+region = Rect2(0, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="frames_2"]
+atlas = ExtResource("2_sheet")
+region = Rect2(24, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="frames_1"]
+atlas = ExtResource("2_sheet")
+region = Rect2(12, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="frames_3"]
+atlas = ExtResource("2_sheet")
+region = Rect2(36, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="frames_5"]
+atlas = ExtResource("2_sheet")
+region = Rect2(60, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="frames_4"]
+atlas = ExtResource("2_sheet")
+region = Rect2(48, 0, 12, 12)
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("frames_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("frames_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("frames_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("frames_2")
+}],
+"loop": true,
+"name": &"duck",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("frames_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("frames_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("frames_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("frames_5")
+}],
+"loop": true,
+"name": &"duck_l",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="shape"]
+radius = 4.0
+
+[sub_resource type="Gradient" id="trail_ramp"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(0.996, 0.906, 0.38, 1, 0.996, 0.682, 0.204, 0)
+
+[node name="Duck" instance=ExtResource("1_base")]
+kind = &"duck"
+damage = 14.0
+
+[node name="Sprite" parent="."]
+sprite_frames = SubResource("frames")
+animation = &"duck"
+offset = Vector2(0, 0)
+
+[node name="Shape" parent="."]
+shape = SubResource("shape")
+
+[node name="Trail" parent="."]
+color_ramp = SubResource("trail_ramp")

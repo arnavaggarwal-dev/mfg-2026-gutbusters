@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/bullet.tscn" id="1_base"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/bad_banana/projectiles.tres" id="2_frames"]
+
+[sub_resource type="CircleShape2D" id="mush_shape"]
+radius = 5.0
+
+[node name="Mush" instance=ExtResource("1_base")]
+kind = &"mush"
+damage = 30.0
+fx_theme = &"wet"
+fx_tint = Color(0.894, 0.651, 0.447, 1)
+born_in = &"wet"
+
+[node name="Sprite" parent="."]
+sprite_frames = ExtResource("2_frames")
+animation = &"mush"
+
+[node name="Shape" parent="."]
+shape = SubResource("mush_shape")

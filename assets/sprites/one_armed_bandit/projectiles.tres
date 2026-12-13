@@ -1,0 +1,530 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://c1ggekoq2x2al"]
+
+[ext_resource type="Texture2D" uid="uid://x4ig4034yl0b" path="res://assets/sprites/one_armed_bandit/bag.png" id="1_bag"]
+[ext_resource type="Texture2D" uid="uid://qvj3bn2jscts" path="res://assets/sprites/one_armed_bandit/bar.png" id="2_bar"]
+[ext_resource type="Texture2D" uid="uid://lumcdhpakgsw" path="res://assets/sprites/one_armed_bandit/bust_coin.png" id="3_bust_coin"]
+[ext_resource type="Texture2D" uid="uid://bus36byioxd2w" path="res://assets/sprites/one_armed_bandit/cherry.png" id="4_cherry"]
+[ext_resource type="Texture2D" uid="uid://dv4p6h7sglys4" path="res://assets/sprites/one_armed_bandit/cherry_pair.png" id="5_cherry_pair"]
+[ext_resource type="Texture2D" uid="uid://v8pv1wft2qev" path="res://assets/sprites/one_armed_bandit/coin.png" id="6_coin"]
+[ext_resource type="Texture2D" uid="uid://sajfvly0hawk" path="res://assets/sprites/one_armed_bandit/draw_coin.png" id="7_draw_coin"]
+[ext_resource type="Texture2D" uid="uid://chd5u7jibfire" path="res://assets/sprites/one_armed_bandit/gas.png" id="8_gas"]
+[ext_resource type="Texture2D" uid="uid://hca7ggeneucs" path="res://assets/sprites/one_armed_bandit/grape.png" id="9_grape"]
+[ext_resource type="Texture2D" uid="uid://bu613k6jno3uc" path="res://assets/sprites/one_armed_bandit/grape_bunch.png" id="10_grape_bunch"]
+[ext_resource type="Texture2D" uid="uid://cs8ld6xgcgdbh" path="res://assets/sprites/one_armed_bandit/lemon.png" id="11_lemon"]
+[ext_resource type="Texture2D" uid="uid://d3qwkhvnnacad" path="res://assets/sprites/one_armed_bandit/roll.png" id="12_roll"]
+[ext_resource type="Texture2D" uid="uid://c46ux2qow1clp" path="res://assets/sprites/one_armed_bandit/seven_coin.png" id="13_seven_coin"]
+
+[sub_resource type="AtlasTexture" id="bag_0"]
+atlas = ExtResource("1_bag")
+region = Rect2(0, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="bag_3"]
+atlas = ExtResource("1_bag")
+region = Rect2(36, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="bag_4"]
+atlas = ExtResource("1_bag")
+region = Rect2(48, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="bag_5"]
+atlas = ExtResource("1_bag")
+region = Rect2(60, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="bag_1"]
+atlas = ExtResource("1_bag")
+region = Rect2(12, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="bag_2"]
+atlas = ExtResource("1_bag")
+region = Rect2(24, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="bag_12"]
+atlas = ExtResource("1_bag")
+region = Rect2(144, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="bag_15"]
+atlas = ExtResource("1_bag")
+region = Rect2(180, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="bag_16"]
+atlas = ExtResource("1_bag")
+region = Rect2(192, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="bag_17"]
+atlas = ExtResource("1_bag")
+region = Rect2(204, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="bag_13"]
+atlas = ExtResource("1_bag")
+region = Rect2(156, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="bag_14"]
+atlas = ExtResource("1_bag")
+region = Rect2(168, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="bag_6"]
+atlas = ExtResource("1_bag")
+region = Rect2(72, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="bag_9"]
+atlas = ExtResource("1_bag")
+region = Rect2(108, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="bag_10"]
+atlas = ExtResource("1_bag")
+region = Rect2(120, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="bag_11"]
+atlas = ExtResource("1_bag")
+region = Rect2(132, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="bag_7"]
+atlas = ExtResource("1_bag")
+region = Rect2(84, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="bag_8"]
+atlas = ExtResource("1_bag")
+region = Rect2(96, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="bar_0"]
+atlas = ExtResource("2_bar")
+region = Rect2(0, 0, 12, 6)
+
+[sub_resource type="AtlasTexture" id="bar_1"]
+atlas = ExtResource("2_bar")
+region = Rect2(12, 0, 12, 6)
+
+[sub_resource type="AtlasTexture" id="bust_coin_0"]
+atlas = ExtResource("3_bust_coin")
+region = Rect2(0, 0, 7, 5)
+
+[sub_resource type="AtlasTexture" id="bust_coin_1"]
+atlas = ExtResource("3_bust_coin")
+region = Rect2(7, 0, 7, 5)
+
+[sub_resource type="AtlasTexture" id="cherry_0"]
+atlas = ExtResource("4_cherry")
+region = Rect2(0, 0, 6, 6)
+
+[sub_resource type="AtlasTexture" id="cherry_pair_0"]
+atlas = ExtResource("5_cherry_pair")
+region = Rect2(0, 0, 10, 10)
+
+[sub_resource type="AtlasTexture" id="cherry_pair_1"]
+atlas = ExtResource("5_cherry_pair")
+region = Rect2(10, 0, 10, 10)
+
+[sub_resource type="AtlasTexture" id="coin_0"]
+atlas = ExtResource("6_coin")
+region = Rect2(0, 0, 7, 7)
+
+[sub_resource type="AtlasTexture" id="coin_1"]
+atlas = ExtResource("6_coin")
+region = Rect2(7, 0, 7, 7)
+
+[sub_resource type="AtlasTexture" id="coin_2"]
+atlas = ExtResource("6_coin")
+region = Rect2(14, 0, 7, 7)
+
+[sub_resource type="AtlasTexture" id="coin_3"]
+atlas = ExtResource("6_coin")
+region = Rect2(21, 0, 7, 7)
+
+[sub_resource type="AtlasTexture" id="draw_coin_0"]
+atlas = ExtResource("7_draw_coin")
+region = Rect2(0, 0, 7, 7)
+
+[sub_resource type="AtlasTexture" id="draw_coin_1"]
+atlas = ExtResource("7_draw_coin")
+region = Rect2(7, 0, 7, 7)
+
+[sub_resource type="AtlasTexture" id="draw_coin_2"]
+atlas = ExtResource("7_draw_coin")
+region = Rect2(14, 0, 7, 7)
+
+[sub_resource type="AtlasTexture" id="draw_coin_3"]
+atlas = ExtResource("7_draw_coin")
+region = Rect2(21, 0, 7, 7)
+
+[sub_resource type="AtlasTexture" id="gas_0"]
+atlas = ExtResource("8_gas")
+region = Rect2(0, 0, 10, 10)
+
+[sub_resource type="AtlasTexture" id="gas_1"]
+atlas = ExtResource("8_gas")
+region = Rect2(10, 0, 10, 10)
+
+[sub_resource type="AtlasTexture" id="gas_2"]
+atlas = ExtResource("8_gas")
+region = Rect2(20, 0, 10, 10)
+
+[sub_resource type="AtlasTexture" id="gas_3"]
+atlas = ExtResource("8_gas")
+region = Rect2(30, 0, 10, 10)
+
+[sub_resource type="AtlasTexture" id="grape_0"]
+atlas = ExtResource("9_grape")
+region = Rect2(0, 0, 6, 6)
+
+[sub_resource type="AtlasTexture" id="grape_bunch_0"]
+atlas = ExtResource("10_grape_bunch")
+region = Rect2(0, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="grape_bunch_1"]
+atlas = ExtResource("10_grape_bunch")
+region = Rect2(12, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="grape_bunch_2"]
+atlas = ExtResource("10_grape_bunch")
+region = Rect2(24, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="lemon_0"]
+atlas = ExtResource("11_lemon")
+region = Rect2(0, 0, 10, 7)
+
+[sub_resource type="AtlasTexture" id="lemon_1"]
+atlas = ExtResource("11_lemon")
+region = Rect2(10, 0, 10, 7)
+
+[sub_resource type="AtlasTexture" id="roll_0"]
+atlas = ExtResource("12_roll")
+region = Rect2(0, 0, 16, 6)
+
+[sub_resource type="AtlasTexture" id="roll_1"]
+atlas = ExtResource("12_roll")
+region = Rect2(16, 0, 16, 6)
+
+[sub_resource type="AtlasTexture" id="roll_2"]
+atlas = ExtResource("12_roll")
+region = Rect2(32, 0, 16, 6)
+
+[sub_resource type="AtlasTexture" id="roll_3"]
+atlas = ExtResource("12_roll")
+region = Rect2(48, 0, 16, 6)
+
+[sub_resource type="AtlasTexture" id="roll_4"]
+atlas = ExtResource("12_roll")
+region = Rect2(64, 0, 16, 6)
+
+[sub_resource type="AtlasTexture" id="roll_5"]
+atlas = ExtResource("12_roll")
+region = Rect2(80, 0, 16, 6)
+
+[sub_resource type="AtlasTexture" id="roll_6"]
+atlas = ExtResource("12_roll")
+region = Rect2(96, 0, 16, 6)
+
+[sub_resource type="AtlasTexture" id="roll_7"]
+atlas = ExtResource("12_roll")
+region = Rect2(112, 0, 16, 6)
+
+[sub_resource type="AtlasTexture" id="seven_coin_0"]
+atlas = ExtResource("13_seven_coin")
+region = Rect2(0, 0, 7, 7)
+
+[sub_resource type="AtlasTexture" id="seven_coin_1"]
+atlas = ExtResource("13_seven_coin")
+region = Rect2(7, 0, 7, 7)
+
+[sub_resource type="AtlasTexture" id="seven_coin_2"]
+atlas = ExtResource("13_seven_coin")
+region = Rect2(14, 0, 7, 7)
+
+[sub_resource type="AtlasTexture" id="seven_coin_3"]
+atlas = ExtResource("13_seven_coin")
+region = Rect2(21, 0, 7, 7)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("bag_0")
+}],
+"loop": 1,
+"name": &"bag",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("bag_0")
+}],
+"loop": 1,
+"name": &"bag_cherry",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("bag_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("bag_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("bag_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("bag_5")
+}],
+"loop": 1,
+"name": &"bag_cherry_turn",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("bag_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("bag_2")
+}],
+"loop": 1,
+"name": &"bag_cherry_wobble",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("bag_12")
+}],
+"loop": 1,
+"name": &"bag_grape",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("bag_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("bag_15")
+}, {
+"duration": 1.0,
+"texture": SubResource("bag_16")
+}, {
+"duration": 1.0,
+"texture": SubResource("bag_17")
+}],
+"loop": 1,
+"name": &"bag_grape_turn",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("bag_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("bag_14")
+}],
+"loop": 1,
+"name": &"bag_grape_wobble",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("bag_6")
+}],
+"loop": 1,
+"name": &"bag_lemon",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("bag_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("bag_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("bag_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("bag_11")
+}],
+"loop": 1,
+"name": &"bag_lemon_turn",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("bag_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("bag_8")
+}],
+"loop": 1,
+"name": &"bag_lemon_wobble",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("bar_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("bar_1")
+}],
+"loop": 1,
+"name": &"bar",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("bust_coin_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("bust_coin_1")
+}],
+"loop": 1,
+"name": &"bust_coin",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("cherry_0")
+}],
+"loop": 1,
+"name": &"cherry",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("cherry_pair_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("cherry_pair_1")
+}],
+"loop": 1,
+"name": &"cherry_pair",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("coin_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("coin_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("coin_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("coin_3")
+}],
+"loop": 1,
+"name": &"coin",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("draw_coin_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("draw_coin_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("draw_coin_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("draw_coin_3")
+}],
+"loop": 1,
+"name": &"draw_coin",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("gas_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("gas_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("gas_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("gas_3")
+}],
+"loop": 1,
+"name": &"gas",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("grape_0")
+}],
+"loop": 1,
+"name": &"grape",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("grape_bunch_0")
+}],
+"loop": 1,
+"name": &"grape_bunch",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("grape_bunch_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("grape_bunch_2")
+}],
+"loop": 1,
+"name": &"grape_bunch_swell",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("lemon_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("lemon_1")
+}],
+"loop": 1,
+"name": &"lemon",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("roll_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("roll_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("roll_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("roll_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("roll_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("roll_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("roll_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("roll_7")
+}],
+"loop": 1,
+"name": &"roll",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("seven_coin_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("seven_coin_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("seven_coin_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("seven_coin_3")
+}],
+"loop": 1,
+"name": &"seven_coin",
+"speed": 14.0
+}]

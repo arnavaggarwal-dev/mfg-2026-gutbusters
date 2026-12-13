@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/bullet.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lord_flush/drop.png" id="2_sheet"]
+
+[sub_resource type="AtlasTexture" id="frames_0"]
+atlas = ExtResource("2_sheet")
+region = Rect2(0, 0, 10, 7)
+
+[sub_resource type="AtlasTexture" id="frames_1"]
+atlas = ExtResource("2_sheet")
+region = Rect2(10, 0, 10, 7)
+
+[sub_resource type="AtlasTexture" id="frames_2"]
+atlas = ExtResource("2_sheet")
+region = Rect2(20, 0, 10, 7)
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("frames_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("frames_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("frames_2")
+}],
+"loop": true,
+"name": &"drop",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="shape"]
+radius = 3.0
+
+[sub_resource type="Gradient" id="trail_ramp"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(0.173, 0.91, 0.961, 1, 0, 0.6, 0.859, 0)
+
+[node name="Drop" instance=ExtResource("1_base")]
+kind = &"drop"
+damage = 8.0
+face_velocity = true
+fx_tint = Color(0.173, 0.91, 0.961, 1)
+
+[node name="Sprite" parent="."]
+sprite_frames = SubResource("frames")
+animation = &"drop"
+offset = Vector2(-2, -0.5)
+
+[node name="Shape" parent="."]
+shape = SubResource("shape")
+
+[node name="Trail" parent="."]
+color_ramp = SubResource("trail_ramp")

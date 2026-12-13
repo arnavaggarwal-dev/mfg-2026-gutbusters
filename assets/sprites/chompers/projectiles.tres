@@ -1,0 +1,106 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/chompers/chip.png" id="1_chip"]
+[ext_resource type="Texture2D" path="res://assets/sprites/chompers/molar.png" id="2_molar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/chompers/spittle.png" id="3_spittle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/chompers/tooth.png" id="4_tooth"]
+
+[sub_resource type="AtlasTexture" id="tooth_0"]
+atlas = ExtResource("4_tooth")
+region = Rect2(0, 0, 9, 9)
+
+[sub_resource type="AtlasTexture" id="tooth_1"]
+atlas = ExtResource("4_tooth")
+region = Rect2(9, 0, 9, 9)
+
+[sub_resource type="AtlasTexture" id="tooth_2"]
+atlas = ExtResource("4_tooth")
+region = Rect2(18, 0, 9, 9)
+
+[sub_resource type="AtlasTexture" id="tooth_3"]
+atlas = ExtResource("4_tooth")
+region = Rect2(27, 0, 9, 9)
+
+[sub_resource type="AtlasTexture" id="chip_0"]
+atlas = ExtResource("1_chip")
+region = Rect2(0, 0, 7, 7)
+
+[sub_resource type="AtlasTexture" id="chip_1"]
+atlas = ExtResource("1_chip")
+region = Rect2(7, 0, 7, 7)
+
+[sub_resource type="AtlasTexture" id="spittle_0"]
+atlas = ExtResource("3_spittle")
+region = Rect2(0, 0, 7, 7)
+
+[sub_resource type="AtlasTexture" id="spittle_1"]
+atlas = ExtResource("3_spittle")
+region = Rect2(7, 0, 7, 7)
+
+[sub_resource type="AtlasTexture" id="spittle_2"]
+atlas = ExtResource("3_spittle")
+region = Rect2(14, 0, 7, 7)
+
+[sub_resource type="AtlasTexture" id="molar_0"]
+atlas = ExtResource("2_molar")
+region = Rect2(0, 0, 11, 11)
+
+[sub_resource type="AtlasTexture" id="molar_1"]
+atlas = ExtResource("2_molar")
+region = Rect2(11, 0, 11, 11)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("tooth_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("tooth_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("tooth_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("tooth_3")
+}],
+"loop": true,
+"name": &"tooth",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("chip_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("chip_1")
+}],
+"loop": true,
+"name": &"chip",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("spittle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("spittle_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("spittle_2")
+}],
+"loop": true,
+"name": &"spittle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("molar_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("molar_1")
+}],
+"loop": true,
+"name": &"molar",
+"speed": 6.0
+}]

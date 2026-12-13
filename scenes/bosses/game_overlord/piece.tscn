@@ -1,0 +1,150 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/pixel_sprite.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/overlord_held.gd" id="9_held"]
+[ext_resource type="Texture2D" path="res://assets/sprites/game_overlord/poof.png" id="2_poof"]
+[ext_resource type="Shader" path="res://shaders/rig.gdshader" id="3_rig"]
+[ext_resource type="Texture2D" path="res://assets/sprites/game_overlord/piece_cells.png" id="4_art"]
+[ext_resource type="Texture2D" path="res://assets/sprites/game_overlord/shadow_cell.png" id="5_shadow"]
+
+[sub_resource type="ShaderMaterial" id="clean"]
+shader = ExtResource("3_rig")
+shader_parameter/flash = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="CircleShape2D" id="hit"]
+radius = 5.0
+
+[sub_resource type="Animation" id="k_hang"]
+resource_name = "hang"
+length = 0.667
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Art:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(0, -40), Vector2(0, -41)]
+}
+
+[sub_resource type="Animation" id="k_poof"]
+resource_name = "poof"
+length = 0.333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Poof:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Poof:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.083, 0.167, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Art:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="kit_lib"]
+_data = {
+&"hang": SubResource("k_hang"),
+&"poof": SubResource("k_poof")
+}
+
+[node name="Piece" type="Node2D"]
+script = ExtResource("1_script")
+mode = &"piece"
+texture_filter = 2
+
+[node name="Shadow0" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.2)
+texture = ExtResource("5_shadow")
+
+[node name="Shadow1" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.2)
+texture = ExtResource("5_shadow")
+
+[node name="Shadow2" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.2)
+texture = ExtResource("5_shadow")
+
+[node name="Shadow3" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.2)
+texture = ExtResource("5_shadow")
+
+[node name="Art" type="Node2D" parent="."]
+z_index = 6
+
+[node name="Cell0" type="Sprite2D" parent="Art"]
+material = SubResource("clean")
+texture = ExtResource("4_art")
+hframes = 5
+
+[node name="Cell1" type="Sprite2D" parent="Art"]
+material = SubResource("clean")
+texture = ExtResource("4_art")
+hframes = 5
+
+[node name="Cell2" type="Sprite2D" parent="Art"]
+material = SubResource("clean")
+texture = ExtResource("4_art")
+hframes = 5
+
+[node name="Cell3" type="Sprite2D" parent="Art"]
+material = SubResource("clean")
+texture = ExtResource("4_art")
+hframes = 5
+
+[node name="Poof" type="Sprite2D" parent="."]
+visible = false
+z_index = 6
+texture = ExtResource("2_poof")
+hframes = 4
+
+[node name="Hit" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Hit"]
+position = Vector2(0, 0)
+shape = SubResource("hit")
+disabled = true
+
+[node name="Anim" type="AnimationPlayer" parent="."]
+callback_mode_process = 2
+libraries = {
+&"": SubResource("kit_lib")
+}
+
+[node name="Held" type="Node" parent="."]
+script = ExtResource("9_held")
+targets = Array[NodePath]([NodePath("../Art"), NodePath("../Shadow0"), NodePath("../Shadow1"), NodePath("../Shadow2"), NodePath("../Shadow3")])
+players = Array[NodePath]([NodePath("../Anim")])
